@@ -17,106 +17,21 @@
   };
   Spring.prototype.quiet = function () { return Math.abs(this.x) < 0.001 && Math.abs(this.v) < 0.01; };
 
-  // ---------- The mark in liquid glass ----------
-  // Three frosted bands and a glass bead. Each band is a box that blurs
-  // whatever is behind it, cut to the band's shape with a clip path, with
-  // a soft tint and light catching its edges. The same drawing serves the
-  // intro (fixed, full screen) and the mark in the hero (resting).
+  // ---------- The mark ----------
 
-  var BANDS = [[52, "240,122,147"], [34, "242,169,59"], [16, "63,191,196"]];
+  var BANDS = [[52], [34], [16]];
   var SVGNS = "http://www.w3.org/2000/svg";
 
-  function ringPath(cx, cy, r, w, a1, cap, ox, oy) {
-    var ro = r + w / 2, ri = Math.max(0.5, r - w / 2), A = Math.PI;
-    function pt(rad, a) { return (cx + Math.cos(a) * rad - ox).toFixed(2) + " " + (cy + Math.sin(a) * rad - oy).toFixed(2); }
-    var d = "M" + pt(ro, A) + " A" + ro.toFixed(2) + " " + ro.toFixed(2) + " 0 0 1 " + pt(ro, a1);
-    if (cap) d += " A" + (w / 2).toFixed(2) + " " + (w / 2).toFixed(2) + " 0 0 1 " + pt(ri, a1);
-    else d += " L" + pt(ri, a1);
-    d += " A" + ri.toFixed(2) + " " + ri.toFixed(2) + " 0 0 0 " + pt(ri, A) + " Z";
-    return d;
-  }
   function arcD(cx, cy, r, a0, a1) {
     if (a1 - a0 < 0.002 || r <= 0) return "";
     function pt(a) { return (cx + Math.cos(a) * r).toFixed(2) + " " + (cy + Math.sin(a) * r).toFixed(2); }
     return "M" + pt(a0) + " A" + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 1 " + pt(a1);
   }
 
-  function GlassArch(host, fixed) {
-    this.host = host;
-    this.fixed = fixed;
-    var self = this;
-    this.bands = BANDS.map(function () {
-      var el = document.createElement("div");
-      el.className = "gband";
-      el.setAttribute("aria-hidden", "true");
-      host.appendChild(el);
-      return el;
-    });
-    this.svg = document.createElementNS(SVGNS, "svg");
-    this.svg.setAttribute("class", "grims");
-    this.svg.setAttribute("aria-hidden", "true");
-    this.rims = BANDS.map(function () {
-      var g = document.createElementNS(SVGNS, "g");
-      ["outer", "inner", "sheen"].forEach(function (k) {
-        var p = document.createElementNS(SVGNS, "path"); p.setAttribute("class", k); p.setAttribute("fill", "none"); g.appendChild(p);
-      });
-      self.svg.appendChild(g);
-      return g;
-    });
-    host.appendChild(this.svg);
-    this.dot = document.createElement("div");
-    this.dot.className = "gdot";
-    this.dot.setAttribute("aria-hidden", "true");
-    host.appendChild(this.dot);
-  }
-  // cx, cy: the rainbow's foot; u: px per mark unit (the mark is 128 units);
-  // sweep: how far each band has formed (0..1); dot: the bead's scale.
-  GlassArch.prototype.render = function (cx, cy, u, sweep, dot) {
-    var self = this, w = 14 * u;
-    var blur = Math.max(3, Math.min(16, w * 0.12));
-    this.bands.forEach(function (el, i) {
-      var r = BANDS[i][0] * u, rgb = BANDS[i][1], p = sweep ? sweep[i] : 1;
-      if (p <= 0.001) { el.style.display = "none"; self.rims[i].style.display = "none"; return; }
-      el.style.display = ""; self.rims[i].style.display = "";
-      var a1 = Math.PI + Math.PI * p, cap = p < 1;
-      var ro = r + w / 2, left = cx - ro - 2, top = cy - ro - 2;
-      el.style.left = left + "px"; el.style.top = top + "px";
-      el.style.width = (2 * ro + 4) + "px"; el.style.height = (ro + w / 2 + 4) + "px";
-      el.style.clipPath = "path('" + ringPath(cx, cy, r, w, a1, cap, left, top) + "')";
-      var fx = (cx - left).toFixed(1) + "px " + (cy - top).toFixed(1) + "px";
-      el.style.background = "radial-gradient(circle at " + fx + ", rgba(" + rgb + ",0.72) " + (r - w / 2).toFixed(1) + "px, rgba(" + rgb + ",0.44) " + r.toFixed(1) + "px, rgba(" + rgb + ",0.68) " + (r + w / 2).toFixed(1) + "px)";
-      var f = "blur(" + blur.toFixed(1) + "px) saturate(170%)";
-      el.style.webkitBackdropFilter = f; el.style.backdropFilter = f;
-      var g = self.rims[i].childNodes, edge = Math.max(0.8, w * 0.035);
-      var end = cap ? a1 : 2 * Math.PI;
-      g[0].setAttribute("d", arcD(cx, cy, ro - edge / 2, Math.PI, end)); g[0].setAttribute("stroke-width", edge);
-      g[1].setAttribute("d", arcD(cx, cy, r - w / 2 + edge / 2, Math.PI, end)); g[1].setAttribute("stroke-width", edge * 0.8);
-      var s0 = Math.PI + 0.12 * Math.PI * p, s1 = Math.PI + Math.min(0.5, p * 0.5) * Math.PI;
-      g[2].setAttribute("d", arcD(cx, cy, r + w * 0.24, s0, s1)); g[2].setAttribute("stroke-width", Math.max(1, w * 0.07));
-    });
-    var d = 14 * u * (dot == null ? 1 : Math.max(0, dot));
-    this.dot.style.display = d > 0.5 ? "" : "none";
-    this.dot.style.width = this.dot.style.height = d + "px";
-    this.dot.style.left = (cx - d / 2) + "px"; this.dot.style.top = (cy - d / 2) + "px";
-  };
-  GlassArch.prototype.remove = function () {
-    this.bands.forEach(function (b) { b.remove(); }); this.svg.remove(); this.dot.remove();
-  };
-
+  // The flat mark in the hero stays exactly as designed: three matte bands
+  // and the violet drop. Pressing it gives it a squishy bounce.
   var hero = document.querySelector(".hero-mark");
-  var heroArch = null;
-  function drawHero() {
-    if (!heroArch) return;
-    var s = hero.clientWidth, u = s / 128;
-    heroArch.svg.setAttribute("viewBox", "0 0 " + s + " " + s);
-    heroArch.render(64 * u, 100 * u, u, null, 1);
-  }
   if (hero) {
-    var flat = hero.querySelector("svg.mark");
-    if (flat) flat.style.display = "none";
-    heroArch = new GlassArch(hero, false);
-    drawHero();
-    window.addEventListener("resize", drawHero);
     var jiggle = function () {
       if (reduced) return;
       hero.classList.remove("boing"); void hero.offsetWidth; hero.classList.add("boing");
@@ -124,6 +39,34 @@
     hero.addEventListener("click", jiggle);
     hero.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jiggle(); } });
   }
+
+  // The intro draws the same flat mark, full screen.
+  var COLORS = ["#f07a93", "#f2a93b", "#3fbfc4"];
+  function FlatArch(host) {
+    this.svg = document.createElementNS(SVGNS, "svg");
+    this.svg.setAttribute("class", "flat-arch");
+    this.svg.setAttribute("aria-hidden", "true");
+    var self = this;
+    this.paths = COLORS.map(function (c) {
+      var p = document.createElementNS(SVGNS, "path");
+      p.setAttribute("fill", "none"); p.setAttribute("stroke", c); p.setAttribute("stroke-linecap", "butt");
+      self.svg.appendChild(p);
+      return p;
+    });
+    this.dot = document.createElementNS(SVGNS, "circle");
+    this.dot.setAttribute("fill", "#5a3fd6");
+    this.svg.appendChild(this.dot);
+    host.appendChild(this.svg);
+  }
+  FlatArch.prototype.render = function (cx, cy, u, sweep, dot) {
+    var w = 14 * u;
+    this.paths.forEach(function (p, i) {
+      p.setAttribute("d", arcD(cx, cy, BANDS[i][0] * u, Math.PI, Math.PI + Math.PI * sweep[i]));
+      p.setAttribute("stroke-width", w.toFixed(2));
+    });
+    this.dot.setAttribute("cx", cx.toFixed(2)); this.dot.setAttribute("cy", cy.toFixed(2));
+    this.dot.setAttribute("r", Math.max(0, 7 * u * dot).toFixed(2));
+  };
 
   // ---------- Intro: the rainbow forms across the screen, then zooms out ----------
 
@@ -135,7 +78,7 @@
     var layer = document.createElement("div");
     layer.className = "intro-layer";
     document.body.appendChild(layer);
-    var arch = new GlassArch(layer, true);
+    var arch = new FlatArch(layer);
     var zoom = new Spring(95, 15), pop = new Spring(260, 13);
     var t = 0, last = performance.now(), finished = false, zooming = false, popping = false;
 
@@ -143,7 +86,6 @@
       if (finished) return;
       finished = true;
       doc.classList.remove("intro-on");
-      drawHero();
       layer.remove();
       window.removeEventListener("keydown", finish);
       window.removeEventListener("pointerdown", finish);

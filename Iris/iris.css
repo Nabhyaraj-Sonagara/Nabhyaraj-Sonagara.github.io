@@ -254,27 +254,15 @@ footer a:hover, footer button:hover { color: var(--ink); text-decoration: underl
 /* ---------- Intro: only the mark moves; everything else waits ---------- */
 
 html.intro-on body { overflow: hidden; }
+/* While the rainbow forms, only it is on screen; the page fades in after. */
+html.intro-on .bar, html.intro-on .hero-rest, html.intro-on main > section:not(.hero), html.intro-on footer { opacity: 0; }
+.bar, .hero-rest, main > section, footer { transition: opacity 0.6s var(--ease); }
 html.intro-on .shadow { opacity: 0; }
 .shadow { transition: opacity 0.5s var(--ease); }
-html.intro-on .hero-mark .gband, html.intro-on .hero-mark .grims, html.intro-on .hero-mark .gdot { visibility: hidden; }
+html.intro-on .hero-mark svg.mark { visibility: hidden; }
+.flat-arch { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-/* ---------- The glass mark ---------- */
-
-.gband { position: absolute; pointer-events: none; }
-.grims { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.grims .outer { stroke: rgba(255, 255, 255, 0.9); }
-.grims .inner { stroke: rgba(255, 255, 255, 0.5); }
-.grims .sheen { stroke: rgba(255, 255, 255, 0.55); stroke-linecap: round; }
-.gdot {
-  position: absolute; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.6), rgba(122, 99, 230, 0.78) 42%, rgba(80, 55, 200, 0.9));
-  -webkit-backdrop-filter: blur(6px) saturate(170%); backdrop-filter: blur(6px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 3px 8px -2px rgba(60, 40, 150, 0.35);
-}
 .intro-layer { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-.intro-layer .gband, .intro-layer .gdot { position: fixed; }
-.intro-layer .grims { position: fixed; }
 .hero-mark.boing { animation: boing 0.7s var(--ease); }
 @keyframes boing {
   0% { transform: scale(1, 1); }
