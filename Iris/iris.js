@@ -17,146 +17,164 @@
   };
   Spring.prototype.quiet = function () { return Math.abs(this.x) < 0.001 && Math.abs(this.v) < 0.01; };
 
-  // ---------- The mark: a matte rubber arch ----------
+  // ---------- The mark in liquid glass ----------
+  // Three frosted bands and a glass bead. Each band is a box that blurs
+  // whatever is behind it, cut to the band's shape with a clip path, with
+  // a soft tint and light catching its edges. The same drawing serves the
+  // intro (fixed, full screen) and the mark in the hero (resting).
 
-  var hero = document.querySelector(".hero-mark");
-  var Mark = null;
+  var BANDS = [[52, "240,122,147"], [34, "242,169,59"], [16, "63,191,196"]];
+  var SVGNS = "http://www.w3.org/2000/svg";
 
-  if (hero) Mark = (function () {
-    var svg = hero.querySelector("svg");
-    var shadow = hero.querySelector(".shadow");
-    var bands = Array.prototype.slice.call(svg.querySelectorAll(".band"));
-    var drop = svg.querySelector(".drop");
-    // Outer band stiffest; the inner ones lag and wobble after it, like jelly.
-    var springs = bands.map(function (_, i) { return new Spring(260 - i * 55, 9 - i); });
-    var dropSquash = new Spring(420, 14);
-    var G = 4200; // px/s²
-
-    var st = { x: 0, y: 0, stretch: 0, tilt: 0, dropY: 0, dropShown: true };
-
-    function render() {
-      var size = hero.clientWidth;
-      svg.style.transformOrigin = "50% 78.125%";
-      svg.style.transform = "translate(" + st.x + "px," + (-st.y) + "px) rotate(" + st.tilt + "deg) scale(" + (1 - st.stretch * 0.45) + "," + (1 + st.stretch) + ")";
-      bands.forEach(function (b, i) {
-        var s = clamp(springs[i].x, -0.35, 0.45);
-        b.setAttribute("transform", "translate(64 100) scale(" + (1 + s * 0.55) + " " + (1 - s) + ") translate(-64 -100)");
-      });
-      var q = clamp(dropSquash.x, -0.3, 0.5);
-      drop.setAttribute("transform", "translate(0 " + (-st.dropY / size * 128) + ") translate(64 107) scale(" + (1 + q * 0.6) + " " + (1 - q) + ") translate(-64 -107)");
-      drop.style.opacity = st.dropShown ? 1 : 0;
-      var lift = clamp(st.y / Math.max(1, window.innerHeight * 0.4), 0, 1);
-      shadow.style.transform = "translateX(" + st.x + "px) scale(" + (1 - 0.65 * lift) + ")";
-      shadow.style.opacity = 1 - 0.75 * lift;
-    }
-
-    function land(speed) {
-      var k = speed / 2600;
-      springs.forEach(function (s, i) { s.v += k * (9 + i * 3); });
-    }
-
-    // Runs a list of hops: each {dx: horizontal travel, h: height}.
-    var running = null;
-    function hops(list, opts) {
-      opts = opts || {};
-      var startX = opts.fromX || 0;
-      var plan = [], x = startX, t = 0;
-      list.forEach(function (hp) {
-        var dur = 2 * Math.sqrt(2 * hp.h / G);
-        plan.push({ t0: t, dur: dur, x0: x, x1: x + hp.dx, h: hp.h });
-        t += dur + (hp.pause == null ? 0.08 : hp.pause);
-        x += hp.dx;
-      });
-      var dropAt = opts.drop ? t + 0.1 : -1;
-      var dropFall = opts.drop ? Math.max(200, hero.getBoundingClientRect().top + hero.clientWidth) : 0;
-      st.dropY = 0; st.dropShown = !opts.drop;
-      var dropV = 0, dropActive = false, dropDone = !opts.drop;
-      var clock = 0, last = performance.now(), idx = 0, done = false;
-      var token = {};
-      running = token;
-
-      function frame(now) {
-        if (running !== token) return;
-        var dt = Math.min(0.04, (now - last) / 1000); last = now; clock += dt;
-        while (idx < plan.length && clock > plan[idx].t0 + plan[idx].dur) {
-          var p0 = plan[idx];
-          land(G * p0.dur / 2);
-          st.x = p0.x1; st.y = 0; st.stretch = 0; st.tilt = 0;
-          idx++;
-        }
-        if (idx < plan.length && clock >= plan[idx].t0) {
-          var p = plan[idx], f = (clock - p.t0) / p.dur, v = 1 - 2 * f;
-          st.x = p.x0 + (p.x1 - p.x0) * f;
-          st.y = 4 * p.h * f * (1 - f);
-          var strength = clamp(p.h / 300, 0.25, 1);
-          st.stretch = 0.14 * Math.abs(v) * strength;
-          st.tilt = (p.x1 > p.x0 ? 1 : 0) * 7 * v * strength;
-        }
-        if (dropAt >= 0 && clock >= dropAt && !dropActive && !dropDone) {
-          dropActive = true; st.dropShown = true; st.dropY = dropFall; dropV = 0;
-        }
-        if (dropActive) {
-          dropV += G * dt; st.dropY -= dropV * dt;
-          if (st.dropY <= 0) {
-            st.dropY = 0;
-            dropSquash.v += Math.min(14, dropV / 140);
-            springs.forEach(function (s, i) { s.v += dropV / 2600 * (3 + i * 2); });
-            if (dropV < 380) { dropActive = false; dropDone = true; dropV = 0; }
-            else dropV = -dropV * 0.38;
-          }
-        }
-        springs.forEach(function (s) { s.step(dt); });
-        dropSquash.step(dt);
-        render();
-        var hopsDone = idx >= plan.length;
-        var still = springs.every(function (s) { return s.quiet(); }) && dropSquash.quiet();
-        if (hopsDone && dropDone && !done) { done = true; if (opts.onSettle) setTimeout(opts.onSettle, 120); }
-        if (hopsDone && dropDone && still) { st.x = 0; st.y = 0; render(); running = null; return; }
-        requestAnimationFrame(frame);
-      }
-      st.x = startX; render();
-      requestAnimationFrame(frame);
-    }
-
-    return { hops: hops, render: render, el: hero };
-  })();
-
-  if (Mark) {
-    var poke = function () {
-      if (reduced) return;
-      var s = hero.clientWidth;
-      Mark.hops([{ h: s * 0.45, dx: 0, pause: 0 }]);
-    };
-    hero.addEventListener("click", poke);
-    hero.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); } });
+  function ringPath(cx, cy, r, w, a1, cap, ox, oy) {
+    var ro = r + w / 2, ri = Math.max(0.5, r - w / 2), A = Math.PI;
+    function pt(rad, a) { return (cx + Math.cos(a) * rad - ox).toFixed(2) + " " + (cy + Math.sin(a) * rad - oy).toFixed(2); }
+    var d = "M" + pt(ro, A) + " A" + ro.toFixed(2) + " " + ro.toFixed(2) + " 0 0 1 " + pt(ro, a1);
+    if (cap) d += " A" + (w / 2).toFixed(2) + " " + (w / 2).toFixed(2) + " 0 0 1 " + pt(ri, a1);
+    else d += " L" + pt(ri, a1);
+    d += " A" + ri.toFixed(2) + " " + ri.toFixed(2) + " 0 0 0 " + pt(ri, A) + " Z";
+    return d;
+  }
+  function arcD(cx, cy, r, a0, a1) {
+    if (a1 - a0 < 0.002 || r <= 0) return "";
+    function pt(a) { return (cx + Math.cos(a) * r).toFixed(2) + " " + (cy + Math.sin(a) * r).toFixed(2); }
+    return "M" + pt(a0) + " A" + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 1 " + pt(a1);
   }
 
-  // ---------- Intro: the arch bounds in from the left edge ----------
+  function GlassArch(host, fixed) {
+    this.host = host;
+    this.fixed = fixed;
+    var self = this;
+    this.bands = BANDS.map(function () {
+      var el = document.createElement("div");
+      el.className = "gband";
+      el.setAttribute("aria-hidden", "true");
+      host.appendChild(el);
+      return el;
+    });
+    this.svg = document.createElementNS(SVGNS, "svg");
+    this.svg.setAttribute("class", "grims");
+    this.svg.setAttribute("aria-hidden", "true");
+    this.rims = BANDS.map(function () {
+      var g = document.createElementNS(SVGNS, "g");
+      ["outer", "inner", "sheen"].forEach(function (k) {
+        var p = document.createElementNS(SVGNS, "path"); p.setAttribute("class", k); p.setAttribute("fill", "none"); g.appendChild(p);
+      });
+      self.svg.appendChild(g);
+      return g;
+    });
+    host.appendChild(this.svg);
+    this.dot = document.createElement("div");
+    this.dot.className = "gdot";
+    this.dot.setAttribute("aria-hidden", "true");
+    host.appendChild(this.dot);
+  }
+  // cx, cy: the rainbow's foot; u: px per mark unit (the mark is 128 units);
+  // sweep: how far each band has formed (0..1); dot: the bead's scale.
+  GlassArch.prototype.render = function (cx, cy, u, sweep, dot) {
+    var self = this, w = 14 * u;
+    var blur = Math.max(3, Math.min(16, w * 0.12));
+    this.bands.forEach(function (el, i) {
+      var r = BANDS[i][0] * u, rgb = BANDS[i][1], p = sweep ? sweep[i] : 1;
+      if (p <= 0.001) { el.style.display = "none"; self.rims[i].style.display = "none"; return; }
+      el.style.display = ""; self.rims[i].style.display = "";
+      var a1 = Math.PI + Math.PI * p, cap = p < 1;
+      var ro = r + w / 2, left = cx - ro - 2, top = cy - ro - 2;
+      el.style.left = left + "px"; el.style.top = top + "px";
+      el.style.width = (2 * ro + 4) + "px"; el.style.height = (ro + w / 2 + 4) + "px";
+      el.style.clipPath = "path('" + ringPath(cx, cy, r, w, a1, cap, left, top) + "')";
+      var fx = (cx - left).toFixed(1) + "px " + (cy - top).toFixed(1) + "px";
+      el.style.background = "radial-gradient(circle at " + fx + ", rgba(" + rgb + ",0.72) " + (r - w / 2).toFixed(1) + "px, rgba(" + rgb + ",0.44) " + r.toFixed(1) + "px, rgba(" + rgb + ",0.68) " + (r + w / 2).toFixed(1) + "px)";
+      var f = "blur(" + blur.toFixed(1) + "px) saturate(170%)";
+      el.style.webkitBackdropFilter = f; el.style.backdropFilter = f;
+      var g = self.rims[i].childNodes, edge = Math.max(0.8, w * 0.035);
+      var end = cap ? a1 : 2 * Math.PI;
+      g[0].setAttribute("d", arcD(cx, cy, ro - edge / 2, Math.PI, end)); g[0].setAttribute("stroke-width", edge);
+      g[1].setAttribute("d", arcD(cx, cy, r - w / 2 + edge / 2, Math.PI, end)); g[1].setAttribute("stroke-width", edge * 0.8);
+      var s0 = Math.PI + 0.12 * Math.PI * p, s1 = Math.PI + Math.min(0.5, p * 0.5) * Math.PI;
+      g[2].setAttribute("d", arcD(cx, cy, r + w * 0.24, s0, s1)); g[2].setAttribute("stroke-width", Math.max(1, w * 0.07));
+    });
+    var d = 14 * u * (dot == null ? 1 : Math.max(0, dot));
+    this.dot.style.display = d > 0.5 ? "" : "none";
+    this.dot.style.width = this.dot.style.height = d + "px";
+    this.dot.style.left = (cx - d / 2) + "px"; this.dot.style.top = (cy - d / 2) + "px";
+  };
+  GlassArch.prototype.remove = function () {
+    this.bands.forEach(function (b) { b.remove(); }); this.svg.remove(); this.dot.remove();
+  };
+
+  var hero = document.querySelector(".hero-mark");
+  var heroArch = null;
+  function drawHero() {
+    if (!heroArch) return;
+    var s = hero.clientWidth, u = s / 128;
+    heroArch.svg.setAttribute("viewBox", "0 0 " + s + " " + s);
+    heroArch.render(64 * u, 100 * u, u, null, 1);
+  }
+  if (hero) {
+    var flat = hero.querySelector("svg.mark");
+    if (flat) flat.style.display = "none";
+    heroArch = new GlassArch(hero, false);
+    drawHero();
+    window.addEventListener("resize", drawHero);
+    var jiggle = function () {
+      if (reduced) return;
+      hero.classList.remove("boing"); void hero.offsetWidth; hero.classList.add("boing");
+    };
+    hero.addEventListener("click", jiggle);
+    hero.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jiggle(); } });
+  }
+
+  // ---------- Intro: the rainbow forms across the screen, then zooms out ----------
 
   function intro() {
-    if (!Mark) { doc.classList.remove("intro-on"); return; }
+    if (!hero) { doc.classList.remove("intro-on"); return; }
     window.__irisIntro = true;
     doc.classList.add("intro-on");
     window.scrollTo(0, 0);
-    var r = hero.getBoundingClientRect();
-    var H = window.innerHeight;
-    var startX = -(r.right + 40);
-    var dist = -startX;
-    var cap = Math.max(80, r.top + r.height * 0.2);
-    var heights = [0.42, 0.3, 0.18, 0.08].map(function (f) { return Math.min(cap, f * H); });
-    var parts = [0.36, 0.3, 0.22, 0.12];
-    var finished = false;
+    var layer = document.createElement("div");
+    layer.className = "intro-layer";
+    document.body.appendChild(layer);
+    var arch = new GlassArch(layer, true);
+    var zoom = new Spring(95, 15), pop = new Spring(260, 13);
+    var t = 0, last = performance.now(), finished = false, zooming = false, popping = false;
+
     function finish() {
       if (finished) return;
       finished = true;
       doc.classList.remove("intro-on");
-      window.removeEventListener("keydown", skip);
-      window.removeEventListener("pointerdown", skip);
+      drawHero();
+      layer.remove();
+      window.removeEventListener("keydown", finish);
+      window.removeEventListener("pointerdown", finish);
     }
-    function skip() { Mark.hops([], {}); finish(); }
-    window.addEventListener("keydown", skip);
-    window.addEventListener("pointerdown", skip);
-    Mark.hops(heights.map(function (h, i) { return { h: h, dx: dist * parts[i] }; }), { fromX: startX, drop: true, onSettle: finish });
+    window.addEventListener("keydown", finish);
+    window.addEventListener("pointerdown", finish);
+
+    function frame(now) {
+      if (finished) return;
+      var dt = Math.min(0.04, (now - last) / 1000); last = now; t += dt;
+      var W = window.innerWidth, H = window.innerHeight;
+      arch.svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var r = hero.getBoundingClientRect(), u1 = r.width / 128;
+      var fx1 = r.left + 64 * u1, fy1 = r.top + 100 * u1;
+      // Across the screen: the outer band nearly touches both edges.
+      var fy0 = H * 0.9;
+      var outer0 = Math.min(W * 0.45, (fy0 - 24) / 1.14);
+      var u0 = outer0 / 52;
+      var sweep = BANDS.map(function (_, i) { return easeInOut(clamp((t - 0.16 * i) / 1.05, 0, 1)); });
+      if (!zooming && t > 1.45) { zooming = true; zoom.v = 0; }
+      if (zooming) zoom.step(dt, 1);
+      if (!popping && zooming && zoom.x > 0.8) { popping = true; }
+      if (popping) pop.step(dt, 1);
+      var z = zoom.x;
+      var u = u0 * Math.pow(u1 / u0, z);
+      var cx = W / 2 + (fx1 - W / 2) * z, cy = fy0 + (fy1 - fy0) * z;
+      arch.render(cx, cy, u, sweep, pop.x);
+      if (popping && t > 1.45 + 1.1 && Math.abs(zoom.x - 1) < 0.002 && Math.abs(pop.x - 1) < 0.01) { finish(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   if (doc.classList.contains("intro-on")) {
@@ -167,10 +185,11 @@
     }
   }
   var replay = document.querySelector("[data-replay]");
-  if (replay) replay.addEventListener("click", function () {
+  if (replay) replay.addEventListener("click", function (e) {
     if (reduced) return;
+    e.stopPropagation();
     window.scrollTo(0, 0);
-    setTimeout(intro, 60);
+    setTimeout(intro, 80);
   });
 
   // ---------- Iris delivers ----------
