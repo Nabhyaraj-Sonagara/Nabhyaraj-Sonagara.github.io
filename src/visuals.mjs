@@ -126,7 +126,7 @@ function blackHole() {
     </g>`, "A black hole with a glowing accretion disk");
 }
 
-// LanLink: four Macs on one network, a sealed packet hopping between them.
+// Iris (was LanLink): four Macs on one network, a sealed packet hopping between them.
 function lanlink() {
   const nodes = [[70, 58], [250, 58], [250, 142], [70, 142]];
   const mesh = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]].map(([a, b]) =>
@@ -202,7 +202,58 @@ function diagnostic(id) {
     </g>`, "A terminal dashboard with CPU bars and a sensor trace");
 }
 
-const scenes = { ostium, atlas, tinygpt, studySystem, finePrint, blackHole, lanlink, referendum, paperTrading, diagnostic };
+// Basalt: a comb of hexagonal columns seen from above, links lighting up between notes.
+function basalt() {
+  const hex = (cx, cy, r) => {
+    const pts = [];
+    for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + (k * Math.PI) / 3; pts.push(`${r1(cx + r * Math.cos(a))},${r1(cy + r * Math.sin(a))}`); }
+    return pts.join(" ");
+  };
+  const R = 21, W = R * Math.sqrt(3);
+  const cells = [];
+  for (let row = -2; row <= 2; row++) {
+    const n = row % 2 === 0 ? 5 : 4;
+    for (let c = 0; c < n; c++) {
+      const x = 160 + (c - (n - 1) / 2) * W, y = 100 + row * R * 1.5;
+      cells.push([r1(x), r1(y), row, c]);
+    }
+  }
+  const ring = cells.filter(([x, y]) => Math.hypot(x - 160, y - 100) < W * 1.1 && !(x === 160 && y === 100));
+  const comb = cells.map(([x, y], i) => {
+    const centre = x === 160 && y === 100, near = ring.some(([a, b]) => a === x && b === y);
+    const cls = centre ? "a-f" : near ? "c-f" : "";
+    return `<g style="${anim("v-float", 5 + (i % 5) * 0.5, -i * 0.35)}">${cls ? `<polygon class="${cls}" points="${hex(x, y, R - 3)}"/>` : ""}<polygon class="${centre ? "a-s" : "b-s"}" points="${hex(x, y, R - 3)}" stroke-width="${centre ? 3 : 1.5}"/></g>`;
+  }).join("");
+  const links = ring.map(([x, y], i) =>
+    `<line class="a-s" x1="160" y1="100" x2="${x}" y2="${y}" stroke-width="2.5" pathLength="1" stroke-dasharray="1" style="${anim("v-draw", 7, i * 0.9, "var(--ease-float)", "infinite")}"/>`).join("");
+  return wrap(`${comb}${links}<circle class="g-f" cx="160" cy="100" r="4"/>`, "A honeycomb of notes with links drawing out from the one in the middle");
+}
+
+// Swarm of Hope: a star with six devices in a ring, one token relayed round them.
+function swarm() {
+  const nodes = [0, 1, 2, 3, 4, 5].map((i) => {
+    const th = -Math.PI / 2 + (i * Math.PI) / 3;
+    return [r1(160 + 66 * Math.cos(th)), r1(100 + 66 * Math.sin(th))];
+  });
+  const ringPath = nodes.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ") + " Z";
+  const spokes = nodes.map(([x, y], i) =>
+    `<line class="c-s" x1="160" y1="100" x2="${x}" y2="${y}" stroke-width="1.5" stroke-dasharray="2 5"/>`).join("");
+  const devices = nodes.map(([x, y], i) => `<g style="${anim("v-float", 4.6 + i * 0.4, -i * 0.8)}">
+      <rect class="c-f" x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5"/>
+      <rect class="a-s" x="${x - 13}" y="${y - 17}" width="26" height="34" rx="5" stroke-width="3"/>
+      <line class="b-s" x1="${x - 5}" y1="${y + 11}" x2="${x + 5}" y2="${y + 11}" stroke-width="2"/>
+      <rect class="a-f" x="${x - 7}" y="${y - 10}" width="14" height="4" rx="1.5" style="${anim("v-glow", 3.6, -i * 0.6, "var(--ease-move)", "infinite")}"/></g>`).join("");
+  const star = [];
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? 7 : 17; star.push(`${r1(160 + r * Math.cos(a))},${r1(100 + r * Math.sin(a))}`); }
+  return wrap(`
+    <path class="b-s" d="${ringPath}" stroke-width="2"/>
+    <path class="a-s" d="${ringPath}" stroke-width="4" pathLength="1" stroke-dasharray=".08 .92" style="${anim("v-dash", 4.8, 0, "linear", "infinite")}"/>
+    ${spokes}${devices}
+    <g class="v-float-lg"><polygon class="a-f" points="${star.join(" ")}" style="${center}${anim("v-glow", 3, 0, "var(--ease-move)", "infinite")}"/></g>`,
+    "Six devices in a ring around a star, passing a token from one to the next");
+}
+
+const scenes = { ostium, atlas, tinygpt, studySystem, finePrint, blackHole, lanlink, basalt, swarm, referendum, paperTrading, diagnostic };
 export function visual(name, id = name) { return scenes[name](id); }
 
 // The small chip on the Fields card: a CPU with traces running out of it.
