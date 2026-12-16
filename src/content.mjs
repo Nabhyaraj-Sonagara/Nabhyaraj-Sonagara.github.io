@@ -6,7 +6,7 @@ export const site = {
   url: "https://nabhyaraj-sonagara.github.io",
   email: "snabhyaraj@gmail.com",
   city: "Ahmedabad, India",
-  updated: "November 2026",
+  updated: "December 2026",
   description:
     "Nabhyaraj Sonagara — AI, physics and mathematics in Ahmedabad. Small models written from scratch, multi-agent systems, particle physics tools and research on low-bit reasoning.",
   links: {
@@ -84,6 +84,45 @@ export const projects = [
     links: [gh("multi-agent-study-system")],
   },
   {
+    slug: "basalt", title: "Basalt", date: "Nov 2026", tone: "deep", visual: "basalt",
+    tags: ["TypeScript", "Electron", "MCP"],
+    summary: "A local-first Markdown notes app built so AI can work in your notes with you. Your notes stay plain files in a folder you choose, and any model or agent you pick can search, link and write in them.",
+    notes: [
+      ["Why", "Notes apps treat AI as a chat box on the side. I wanted the notes themselves to be something an agent can work in: the same links, search and properties I use, open to any model, and never locked into one app."],
+      ["What I built", "A desktop app for macOS, Windows and Linux with a live preview editor, [[links]] and backlinks, search with operators, search by meaning, canvases, mind maps and daily notes. A CLI and an MCP server let Claude or any other agent work in the same folder, and an optional sync server keeps notes in step across devices."],
+      ["A detail I like", "The Comb view. Basalt lays your link graph out on a honeycomb, with the open note in the middle and its linked notes in rings around it. Every folder of notes, called a hive, gets a crest of basalt columns drawn from its name."],
+      ["What is next", "Database views, slides, publishing, mobile and a plugin API."],
+    ],
+    sheet: [["Role", "Sole author"], ["Stack", "TypeScript, Electron, React"], ["Agents", "CLI, MCP server"], ["Runs on", "macOS, Windows, Linux"], ["Status", "v0.3, released", "ok"]],
+    links: [{ label: "Download Basalt", href: "https://nabhyaraj-sonagara.github.io/Basalt/", external: true }, gh("Basalt")],
+  },
+  {
+    slug: "swarm-of-hope", title: "Swarm of Hope", date: "Dec 2026", tone: "signal", visual: "swarm",
+    tags: ["Python", "NumPy", "Local AI"],
+    summary: "One language model, run across many small devices on your own network. Each device holds some of the model's layers and passes every token on, like a relay. No cloud service is used.",
+    notes: [
+      ["Why", "A model that is too big for one laptop or phone can still fit across the devices in a room. Pool their memory and a group can run a bigger model together, offline, with nothing sent to a server."],
+      ["What I built", "An app that splits a Llama or Qwen2 model over the devices on a local network. One device creates a room, the others join with a short code, and each gets only its own layers. If a device leaves in the middle of an answer, the others take its layers and the answer continues."],
+      ["The fast parts", "Every token makes one trip through every device, so Wi-Fi is often the slow part. Swarm of Hope guesses the next few tokens and checks all of them in one trip, keeping only what the full model agrees with. It also gives fewer layers to a device that is low on battery, busy or too hot."],
+      ["What is next", "Bigger models, mixture-of-experts and 4-bit weights. Today it runs small dense models with float32 or int8 weights."],
+    ],
+    sheet: [["Role", "Sole author"], ["Stack", "Python, NumPy"], ["Models", "Llama, Qwen2"], ["Runs on", "Mac, Linux, Windows, Android"], ["Licence", "Apache 2.0"], ["Status", "Working prototype"]],
+    links: [gh("SwarmofHope")],
+  },
+  {
+    slug: "iris", title: "Iris", date: "Dec 2026", tone: "surface", visual: "lanlink",
+    tags: ["Swift", "SwiftUI", "macOS"],
+    summary: "An end-to-end encrypted messenger for Macs on the same network. No phone numbers, no accounts, no cloud: Macs find each other over Bonjour and talk directly. It started in July as LanLink, and grew into Iris.",
+    notes: [
+      ["What it is", "Messages travel directly between Macs on the same network, encrypted with Curve25519 and AES-256-GCM, and never touch a server. Iris opens on the place you are in: the people here along the top, your chats down the side, and a shared Room in the middle for everyone at the event."],
+      ["What it does", "One-to-one chats, groups of up to 8, files up to 100 MB, nudges, and a Whisper Mode that blurs a message until the reader hovers over it. When you send, a tiny winged Iris flies the message over on a rainbow. Leave the network and the Room stays as a read-only memento."],
+      ["From LanLink to Iris", "Version 2 renamed everything, added groups and the Room, and turned a project only I could build into an app anyone can install with one command. It checks for new builds and updates itself."],
+      ["When discovery fails", "Strict networks block Bonjour, so you can add a Mac by its address. Iris dials it directly on TCP port 42424 and runs the same encrypted handshake."],
+    ],
+    sheet: [["Platform", "macOS 14+"], ["Stack", "Swift, SwiftUI"], ["Crypto", "Curve25519, AES-256-GCM"], ["Accounts", "None"], ["Version", "2.0"], ["Status", "Shipped", "ok"]],
+    links: [{ label: "The Iris site", href: "/Iris/" }, gh("Iris-Messenger")],
+  },
+  {
     slug: "fine-print-reader", title: "Fine Print Reader", date: "Oct 2026", tone: "ink", visual: "finePrint",
     tags: ["Claude plugin", "Python", "OpenCV"],
     summary: "A Claude plugin that reads legal documents for you. Send photos of a lease, loan or contract and get back a clean PDF, a plain-language summary and a list of risky clauses, each with the exact quote.",
@@ -106,18 +145,6 @@ export const projects = [
     ],
     sheet: [["Stack", "C++17, OpenGL, GLSL"], ["Build", "CMake, vcpkg"], ["Based on", "kavan010/black_hole"], ["Status", "Study copy"]],
     links: [gh("black-hole-simulator-cpp")],
-  },
-  {
-    slug: "lanlink", title: "LanLink", date: "Jul 2026", tone: "signal", visual: "lanlink",
-    tags: ["Swift", "SwiftUI", "macOS"],
-    summary: "An end-to-end encrypted messenger for Macs on the same Wi-Fi. No phone numbers, no accounts, no cloud: devices find each other over Bonjour and talk directly over TCP.",
-    notes: [
-      ["What it is", "Each device is known by its hardware MAC address. Messages travel directly between Macs on the same network, encrypted with Curve25519 and AES-256-GCM, and never touch a server."],
-      ["What it does", "Files up to 100 MB over the same encrypted session, with live progress on both ends. Typing indicators, unread badges, a Whisper Mode that blurs a message until the reader hovers over it, and signal bars that show the measured round-trip time to each peer."],
-      ["When discovery fails", "Strict networks block Bonjour, so you can add a device by its MAC address and IP. LanLink dials it directly on TCP port 42424 and runs the same encrypted handshake."],
-    ],
-    sheet: [["Platform", "macOS 14+"], ["Stack", "Swift, SwiftUI"], ["Crypto", "Curve25519, AES-256-GCM"], ["Accounts", "None"], ["Status", "Shipped", "ok"]],
-    links: [gh("LANLink")],
   },
   {
     slug: "agent-referendum", title: "Agent Referendum", date: "Aug 2026", tone: "deep", visual: "referendum",
@@ -169,7 +196,7 @@ export const fields = {
   nodes: [
     { id: "ai", name: "Artificial intelligence", short: "AI", part: "GPU", ref: "GPU0",
       text: "Small models written from scratch, agents that share one vault, and a paper on low-bit reasoning. It does the heavy lifting for everything else on the board.",
-      related: ["tinygpt", "multi-agent-study-system", "agent-referendum", "fine-print-reader", "ostium", PAPER] },
+      related: ["tinygpt", "swarm-of-hope", "basalt", "multi-agent-study-system", "agent-referendum", "fine-print-reader", "ostium", PAPER] },
     { id: "maths", name: "Mathematics", short: "Mathematics", part: "RAM", ref: "DIMM1",
       text: "Math is physics unbound by reality (though reality is sometimes more bizarre and unintuitive). It is the foundation on which I developed my other interests (all of which require it).",
       related: ["tinygpt", "atlas-collision-predictor", PAPER] },
@@ -178,7 +205,7 @@ export const fields = {
       related: [{ title: "Substack", href: "https://substack.com/@nabhyaraj", kind: "Writing" }, ESSAY, { title: "Weekly paper notes", href: "/interests/research/", kind: "Notes" }] },
     { id: "design", name: "Design", short: "Design", part: "LCD", ref: "LCD1",
       text: "How everything looks when it reaches a person. I think about design, want to work at a design firm to make an impact, and built this site on a design system of my own called Kinetic.",
-      related: [ESSAY, { title: "This site's code", href: "https://github.com/Nabhyaraj-Sonagara/Nabhyaraj-Sonagara.github.io", kind: "Code" }, "lanlink"] },
+      related: [ESSAY, { title: "This site's code", href: "https://github.com/Nabhyaraj-Sonagara/Nabhyaraj-Sonagara.github.io", kind: "Code" }, "iris", "basalt"] },
     { id: "fintech", name: "Fintech", short: "Fintech", part: "PSU", ref: "PSU1",
       text: "Money is a universal system of trust. Studying how markets behave intrigued me, so I created a neural network to predict market behavior and make paper trades.",
       related: ["paper-trading-bots"] },
@@ -196,6 +223,9 @@ export const research = {
 };
 
 export const timeline = [
+  { when: "Dec 2026", title: "Started Swarm of Hope", text: "One language model run across many small devices on a local network, with no cloud.", kind: "Build", href: "/work/swarm-of-hope/" },
+  { when: "Dec 2026", title: "Released Iris 2.0", text: "LanLink grew into Iris: groups, a shared Room, and an install anyone can run with one command.", kind: "Build", href: "/work/iris/" },
+  { when: "Nov 2026", title: "Started Basalt", text: "A local-first Markdown notes app that any AI agent can work in, for macOS, Windows and Linux.", kind: "Build", href: "/work/basalt/" },
   { when: "Oct 2026", title: "Shipped Fine Print Reader", text: "A Claude plugin that turns photos of a contract into a clean PDF and a list of risky clauses.", kind: "Build", href: "/work/fine-print-reader/" },
   { when: "Oct 2026", title: "Started Ostium", text: "Opening small businesses to AI agents, with a free scan that shows how far a site is from that today.", kind: "Build", href: "/work/ostium/" },
   { when: "Oct 2026", title: "Writing on Substack", text: "A frank commentary on life, the universe and everything.", kind: "Writing", href: "https://substack.com/@nabhyaraj" },
@@ -204,7 +234,7 @@ export const timeline = [
   { when: "Aug 2026", title: "Built the ATLAS collision predictor", text: "A from-scratch network trained on real ATLAS Open Data, running live inside a 3D detector view.", kind: "Physics", href: "/work/atlas-collision-predictor/" },
   { when: "Aug 2026", title: "Built a reference vault for my agents", text: "One brief they read before they answer, so context is not something to think about.", kind: "Build", href: "/work/agent-referendum/" },
   { when: "Jul 2026", title: "Took apart a black hole simulation", text: "Light bending around a black hole, traced in C++ and on the GPU.", kind: "Physics", href: "/work/black-hole-simulator/" },
-  { when: "Jul 2026", title: "Built LanLink", text: "An encrypted messenger for Macs on the same Wi-Fi, with no accounts and no cloud.", kind: "Build", href: "/work/lanlink/" },
+  { when: "Jul 2026", title: "Built LanLink", text: "An encrypted messenger for Macs on the same Wi-Fi, with no accounts and no cloud. It is Iris now.", kind: "Build", href: "/work/iris/" },
   { when: "Jul 2026", title: "Wrote my first Rust program", text: "A terminal dashboard for hardware, CPU, memory and sensors.", kind: "Build", href: "/work/computer-diagnostic-tool/" },
 ];
 

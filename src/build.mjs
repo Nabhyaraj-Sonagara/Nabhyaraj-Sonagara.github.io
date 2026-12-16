@@ -446,6 +446,15 @@ function out(path, html) {
 for (const [path, html] of Object.entries(pages)) out(path, html);
 out("/404.html", notFound);
 
+// LanLink was renamed Iris; keep the old project address working.
+mkdirSync(join(ROOT, "work", "lanlink"), { recursive: true });
+writeFileSync(join(ROOT, "work", "lanlink", "index.html"), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>LanLink is Iris now</title>
+<link rel="canonical" href="${site.url}/work/iris/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/work/iris/"></head>
+<body><p>LanLink is called <a href="/work/iris/">Iris</a> now.</p></body></html>
+`);
+
 mkdirSync(join(ROOT, "research"), { recursive: true });
 writeFileSync(join(ROOT, "research", "index.html"), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Research moved</title>
