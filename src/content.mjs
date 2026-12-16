@@ -84,7 +84,7 @@ export const projects = [
     links: [gh("multi-agent-study-system")],
   },
   {
-    slug: "basalt", title: "Basalt", date: "Nov 2026", tone: "deep", visual: "basalt",
+    slug: "basalt", title: "Basalt", date: "Nov 2026", tone: "surface", visual: "basalt",
     tags: ["TypeScript", "Electron", "MCP"],
     summary: "A local-first Markdown notes app built so AI can work in your notes with you. Your notes stay plain files in a folder you choose, and any model or agent you pick can search, link and write in them.",
     notes: [
@@ -106,11 +106,11 @@ export const projects = [
       ["The fast parts", "Every token makes one trip through every device, so Wi-Fi is often the slow part. Swarm of Hope guesses the next few tokens and checks all of them in one trip, keeping only what the full model agrees with. It also gives fewer layers to a device that is low on battery, busy or too hot."],
       ["What is next", "Bigger models, mixture-of-experts and 4-bit weights. Today it runs small dense models with float32 or int8 weights."],
     ],
-    sheet: [["Role", "Sole author"], ["Stack", "Python, NumPy"], ["Models", "Llama, Qwen2"], ["Runs on", "Mac, Linux, Windows, Android"], ["Licence", "Apache 2.0"], ["Status", "Working prototype"]],
+    sheet: [["Role", "Sole author"], ["Stack", "Python, NumPy"], ["Models", "Llama, Qwen2"], ["Runs on", "Mac, Linux, Windows, Android"], ["Status", "Working prototype"]],
     links: [gh("SwarmofHope")],
   },
   {
-    slug: "iris", title: "Iris", date: "Dec 2026", tone: "surface", visual: "lanlink",
+    slug: "iris", title: "Iris", date: "Dec 2026", tone: "deep", visual: "lanlink",
     tags: ["Swift", "SwiftUI", "macOS"],
     summary: "An end-to-end encrypted messenger for Macs on the same network. No phone numbers, no accounts, no cloud: Macs find each other over Bonjour and talk directly. It started in July as LanLink, and grew into Iris.",
     notes: [
@@ -119,7 +119,7 @@ export const projects = [
       ["From LanLink to Iris", "Version 2 renamed everything, added groups and the Room, and turned a project only I could build into an app anyone can install with one command. It checks for new builds and updates itself."],
       ["When discovery fails", "Strict networks block Bonjour, so you can add a Mac by its address. Iris dials it directly on TCP port 42424 and runs the same encrypted handshake."],
     ],
-    sheet: [["Platform", "macOS 14+"], ["Stack", "Swift, SwiftUI"], ["Crypto", "Curve25519, AES-256-GCM"], ["Accounts", "None"], ["Version", "2.0"], ["Status", "Shipped", "ok"]],
+    sheet: [["Platform", "macOS 14+"], ["Stack", "Swift, SwiftUI"], ["Crypto", "Curve25519, AES-256-GCM"], ["Accounts", "None"], ["Status", "Shipped, v2.0", "ok"]],
     links: [{ label: "The Iris site", href: "/Iris/" }, gh("Iris-Messenger")],
   },
   {
