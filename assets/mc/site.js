@@ -95,7 +95,8 @@
       plateCanvas.className = "mc-poster__print mc-poster__plate";
       plateCanvas.setAttribute("aria-hidden", "true");
       canvas.parentNode.insertBefore(plateCanvas, canvas);
-      canvas.classList.add("mc-poster__key");
+      /* dark dots multiply over the colour plate; light dots (Iris) sit on top as they are */
+      if (!canvas.getAttribute("data-key")) canvas.classList.add("mc-poster__key");
     }
     function draw() {
       var o = { cell: 5, misregister: 2, ink: canvas.getAttribute("data-shade"), key: canvas.getAttribute("data-key") || undefined, levels: canvas.getAttribute("data-levels") !== "off" };
