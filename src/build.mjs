@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, nav, marquee, projects as allProjects, fields, research, timeline, about, paper, heroes } from "./content.mjs";
+import { site, nav, marquee, projects as allProjects, fields, research, timeline, about, heroes } from "./content.mjs";
 import { visual } from "./visuals.mjs";
 import * as mc from "./mc.mjs";
 
@@ -333,7 +333,6 @@ ${mc.hero({ photo: heroes.research, cell: 4.5, behind: "Scrawl" })}
 
 <section class="mc-band" aria-label="Research"><div class="mc-wrap mc-research">
   <p class="mc-research__text">${esc(research.intro)}</p>
-  <div class="mc-actions">${mc.btn("Read the paper's record", "/quantization-aware-reasoning-distillation/", { variant: "primary", arrow: true })}</div>
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-substack"><div class="mc-wrap">
@@ -348,68 +347,6 @@ ${mc.hero({ photo: heroes.research, cell: 4.5, behind: "Scrawl" })}
 ${mcContact()}`,
 });
 
-pages["/quantization-aware-reasoning-distillation/"] = page({
-  path: "/quantization-aware-reasoning-distillation/", active: "/interests/", title: "Quantization-aware reasoning distillation",
-  description: "The working record of an independent paper on why low-bit reasoning models misjudge how long to think, by Nabhyaraj Sonagara.",
-  scripts: ["instrument.js"],
-  body: `
-<section class="hero"><div class="wrap">
-  <div class="eyebrow">${textLink("← Research", "/interests/research/", false)}</div>
-  ${heroTitle("Quantization-aware reasoning distillation", "reasoning", "kn-hero-md")}
-  <p class="body-lg kn-reveal" style="--d:600ms">${esc(paper.lede)}</p>
-</div></section>
-<section class="section"><div class="wrap split">
-  <div class="inst kn-reveal">
-    <div class="inst-head label"><span>Instrument 01 — quantization</span><b id="bitsLabel">FP16</b></div>
-    <div class="bars" id="bars" aria-hidden="true"></div>
-    <label class="label muted" for="bits">Drag through the formats people actually ship</label>
-    <input type="range" id="bits" min="0" max="7" step="1" value="7" aria-describedby="verdict">
-    <div class="readout">
-      <div class="cell"><span class="label">Weights</span><span class="v-num">30M</span></div>
-      <div class="cell"><span class="label">Bits / wt</span><span class="v-num" id="perW">16</span></div>
-      <div class="cell"><span class="label">Size</span><span class="v-num" id="size">60.0 MB</span></div>
-    </div>
-    <p class="verdict" id="verdict" aria-live="polite"></p>
-  </div>
-  <div class="aside kn-reveal" style="--d:120ms"><span class="label">Where the size goes</span><p>${esc(paper.sizeNote)}</p></div>
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">The question</h2></div>
-  <div class="split">
-    <div class="prose kn-reveal">${paper.question.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
-    <div class="aside kn-reveal" style="--d:120ms"><span class="label">In one line</span><p>${esc(paper.oneLine)}</p><span class="label">Status</span><p>${esc(paper.status)}</p></div>
-  </div>
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">Why it is worth asking</h2></div>
-  <div class="prose kn-reveal">${paper.why.map((t) => `<p>${t}</p>`).join("")}</div>
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">What I am measuring</h2></div>
-  <div class="prose kn-reveal">${paper.measuring.length ? paper.measuring.map((t) => `<p>${esc(t)}</p>`).join("") : `<p>${esc(paper.measuringNote)}</p>`}</div>
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">Where it stands</h2></div>
-  ${rows(paper.stands)}
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">Reading</h2></div>
-  <div class="prose kn-reveal"><p>The papers this one is built on. I will add each as I write its note, rather than listing work I have not read.</p></div>
-  ${paper.reading.length ? rows(paper.reading) : ""}
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="panel kn-reveal">
-    <div class="stack">
-      <span class="label muted">If you work on this</span>
-      <h2 class="display">Tell me where I am <span class="hl">wrong</span>.</h2>
-      <p class="muted">I am a student doing this without a supervisor, which means the fastest way for it to improve is someone who knows the area telling me what I have missed. If that is you, I would rather hear it early than after the draft is finished.</p>
-      <div class="row-actions"><span class="addr">${site.email}</span>${btn("Copy address", null, { attrs: `data-copy="${site.email}"` })}</div>
-    </div>
-    <div class="links-col"><span class="label muted">Elsewhere</span>${textLink("The rest of the work", "/work/", false)}${textLink("GitHub", site.links.github)}${textLink("Substack", site.links.substack)}</div>
-  </div>
-</div></section>`,
-});
-
 pages["/timeline/"] = page({
   path: "/timeline/", active: "/timeline/", title: "Timeline",
   description: "What Nabhyaraj Sonagara has been building, researching and writing, most recent first.",
@@ -421,8 +358,8 @@ pages["/timeline/"] = page({
   <div class="tl">
     <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
     <ol class="tl-list">${timeline.map((t, i) => {
-      const x = ext(t.href) ? ' target="_blank" rel="noreferrer"' : "";
-      return `<li class="tl-item kn-reveal" style="--d:${Math.min(i, 3) * 60}ms"><span class="label">${esc(t.when)} · ${esc(t.kind)}</span>${droppedHrefs.has(t.href) ? `<span class="row-t">${esc(t.title)}</span>` : `<a class="row-t" href="${t.href}"${x}>${esc(t.title)}</a>`}<span class="row-d">${esc(t.text)}</span></li>`;
+      const x = t.href && ext(t.href) ? ' target="_blank" rel="noreferrer"' : "";
+      return `<li class="tl-item kn-reveal" style="--d:${Math.min(i, 3) * 60}ms"><span class="label">${esc(t.when)} · ${esc(t.kind)}</span>${!t.href || droppedHrefs.has(t.href) ? `<span class="row-t">${esc(t.title)}</span>` : `<a class="row-t" href="${t.href}"${x}>${esc(t.title)}</a>`}<span class="row-d">${esc(t.text)}</span></li>`;
     }).join("")}</ol>
   </div>
 </div></section>
@@ -503,6 +440,15 @@ writeFileSync(join(ROOT, "research", "index.html"), `<!doctype html>
 <link rel="canonical" href="${site.url}/interests/research/"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=/interests/research/"></head>
 <body><p>Research now lives under <a href="/interests/research/">Interests</a>.</p></body></html>
+`);
+
+// The paper page was taken off the site; its old address goes to Research.
+mkdirSync(join(ROOT, "quantization-aware-reasoning-distillation"), { recursive: true });
+writeFileSync(join(ROOT, "quantization-aware-reasoning-distillation", "index.html"), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Research and writing</title>
+<link rel="canonical" href="${site.url}/interests/research/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/interests/research/"></head>
+<body><p>This page is now part of <a href="/interests/research/">Research and writing</a>.</p></body></html>
 `);
 
 const today = new Date().toISOString().slice(0, 10);

@@ -93,7 +93,7 @@ export const projects = [
       ["What is next", "Getting it onto a microcontroller. That needs quantization, which is how I came to write a paper about low-bit models in the first place."],
     ],
     sheet: [["Role", "Sole author"], ["Stack", "Python, NumPy"], ["Weights", "~30M"], ["Runs on", "Raspberry π"], ["Status", "In progress"]],
-    links: [{ label: "The paper it led to", href: "/quantization-aware-reasoning-distillation/" }],
+    links: [],
   },
   {
     slug: "multi-agent-study-system", title: "Multi-agent study system", date: "Sept 2026", tone: "deep", visual: "studySystem", featured: true,
@@ -210,7 +210,6 @@ export const projects = [
 
 // The Interests board. Physics is the CPU; every other interest is a part wired to it.
 // `related` lists work by project slug, or as { title, href, kind } for anything else.
-const PAPER = { title: "The low-bit reasoning paper", href: "/quantization-aware-reasoning-distillation/", kind: "Paper" };
 const ESSAY = { title: "Is the world getting uglier?", href: "https://nabhyaraj.substack.com/p/is-the-world-getting-uglier", kind: "Essay" };
 export const fields = {
   core: {
@@ -221,10 +220,10 @@ export const fields = {
   nodes: [
     { id: "ai", name: "Artificial intelligence", short: "AI", part: "GPU", ref: "GPU0",
       text: "Small models written from scratch, agents that share one vault, and a paper on low-bit reasoning. It does the heavy lifting for everything else.",
-      related: ["tinygpt", "swarm-of-hope", "basalt", "multi-agent-study-system", "agent-referendum", "fine-print-reader", "ostium", PAPER] },
+      related: ["tinygpt", "swarm-of-hope", "basalt", "multi-agent-study-system", "agent-referendum", "fine-print-reader", "ostium"] },
     { id: "maths", name: "Mathematics", short: "Mathematics", part: "RAM", ref: "DIMM1",
       text: "Math is physics unbound by reality (though reality is sometimes more bizarre and unintuitive). It is the foundation on which I developed my other interests (all of which require it).",
-      related: ["tinygpt", "atlas-collision-predictor", PAPER] },
+      related: ["tinygpt", "atlas-collision-predictor"] },
     { id: "writing", name: "Writing", short: "Writing", part: "SSD", ref: "M.2 · SSD1",
       text: "Where things get written down so they last. A frank commentary on life, the universe and everything on Substack.",
       related: [{ title: "Substack", href: "https://nabhyaraj.substack.com", kind: "Writing" }, ESSAY] },
@@ -240,7 +239,6 @@ export const fields = {
 export const research = {
   intro: "Quantization-aware reasoning distillation. I am writing an independent paper on a problem I keep running into: when a reasoning model is pushed to low bit-widths, it misjudges how long to think. Its chain of thought becomes miscalibrated — too short on the problems that need the steps, too long on the ones that do not.",
   rows: [
-    { when: "In progress", title: "Quantization-aware reasoning distillation", text: "The working record of the paper: the question, why it is worth asking, and what is still open.", kind: "Paper", href: "/quantization-aware-reasoning-distillation/" },
     { when: "Oct 2026", title: "Is the world getting uglier?", text: "An essay on design and aesthetics, written from Ahmedabad. On Substack.", kind: "Essay", href: "https://nabhyaraj.substack.com/p/is-the-world-getting-uglier" },
   ],
   headingFor: "Experimental physicist and AI researcher. Physics gives the questions. The models are how I get at them.",
@@ -254,7 +252,7 @@ export const timeline = [
   { when: "Oct 2026", title: "Started Ostium", text: "Opening small businesses to AI agents, with a free scan that shows how far a site is from that today.", kind: "Build", href: "/work/ostium/" },
   { when: "Oct 2026", title: "Writing on Substack", text: "A frank commentary on life, the universe and everything.", kind: "Writing", href: "https://nabhyaraj.substack.com" },
   { when: "Sept 2026", title: "Won a prize at the Multi-App AI Agent Hackathon", text: "A four-agent study system, built in one sitting.", kind: "Build", href: "/work/multi-agent-study-system/" },
-  { when: "Sept 2026", title: "Started an independent research paper", text: "On why low-bit reasoning models misjudge how long to think.", kind: "Research", href: "/quantization-aware-reasoning-distillation/" },
+  { when: "Sept 2026", title: "Started an independent research paper", text: "On why low-bit reasoning models misjudge how long to think.", kind: "Research" },
   { when: "Aug 2026", title: "Built the ATLAS collision predictor", text: "A from-scratch network trained on real ATLAS Open Data, running live inside a 3D detector view.", kind: "Physics", href: "/work/atlas-collision-predictor/" },
   { when: "Aug 2026", title: "Built a reference vault for my agents", text: "One brief they read before they answer, so context is not something to think about.", kind: "Build", href: "/work/agent-referendum/" },
   { when: "Jul 2026", title: "Took apart a black hole simulation", text: "Light bending around a black hole, traced in C++ and on the GPU.", kind: "Physics", href: "/work/black-hole-simulator/" },
@@ -272,6 +270,7 @@ export const about = {
   askMe: "Tokenizers, low-bit inference, and why reading a book about a 3000 year-old worm-man will change you.",
 };
 
+// The paper page was taken off the site (it stays in /legacy/kinetic/); this text is kept but not built.
 export const paper = {
   lede: "Squeeze a reasoning model to low bit-widths and it does not simply get worse. It misjudges how long to think. This page is the working record of an independent paper I started in September 2026.",
   question: [
