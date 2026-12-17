@@ -24,7 +24,7 @@
 <link rel="preload" href="/assets/mc/fonts/Cormorant-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mc/tokens.css?v=a7427d888b">
 <link rel="stylesheet" href="/assets/mc/bundle.css?v=a0cbd2acde">
-<link rel="stylesheet" href="/assets/mc/site.css?v=7b48760397">
+<link rel="stylesheet" href="/assets/mc/site.css?v=69e8389647">
 </head>
 <body class="mc-page">
 <a class="mc-btn mc-btn--ink mc-skip" href="#main">Skip to content</a>
@@ -34,12 +34,12 @@
 </nav>
 <main id="main">
 
-<section class="mc-hero" data-ink="#895528" data-ground="radial" data-cell="4.5" aria-labelledby="hero-title">
+<section class="mc-hero mc-hero--behind mc-hero--behind-long" data-ink="#895528" data-ground="radial" data-cell="4.5" aria-labelledby="hero-title">
   
-  <h1 class="display-xl mc-hero__head" id="hero-title">*insert cool heading</h1>
+  
   <div class="mc-hero__stage">
     <canvas class="mc-hero__ground" aria-hidden="true"></canvas>
-    
+    <h1 class="mc-hero__behind" id="hero-title">*insert cool heading</h1><span class="mc-hero__knock" aria-hidden="true" style="--knock:url(/assets/heroes/bull.webp)"></span>
     <canvas class="mc-hero__photo" role="img" aria-label="The Charging Bull, the bronze bull of Wall Street, lowering its horns"></canvas>
     <img data-hero src="/assets/heroes/bull.webp" alt="The Charging Bull, the bronze bull of Wall Street, lowering its horns">
   </div>
@@ -48,44 +48,68 @@
   
 </section>
 
-<section class="mc-band" aria-label="Interests"><div class="mc-wrap">
-  <div class="mc-fields"><div class="mc-field">
-  <h2 class="mc-field__name">Physics</h2>
-  <div class="mc-field__body">
-    <p>The 'one ring to find them all and in the darkness, bind them'. I am heading for work as an experimental physicist, and I want to use AI to make experimental physics more efficient and accessible than ever before.</p>
-    <p class="mc-field__links"><a class="mc-link" href="/work/atlas-collision-predictor/">ATLAS collision predictor</a><a class="mc-link" href="/work/black-hole-simulator/">Black hole simulator</a></p>
+<section class="mc-scene mc-scene--left" data-scene="physics" style="--scene:#00a0dc" aria-labelledby="f-physics">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="Two protons fly in from either side, collide in the middle and spray curved particle tracks."></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-physics">Physics</h2>
+      <p>The 'one ring to find them all and in the darkness, bind them'. I am heading for work as an experimental physicist, and I want to use AI to make experimental physics more efficient and accessible than ever before.</p>
+      <p class="mc-field__links"><a class="mc-link" href="/work/atlas-collision-predictor/">ATLAS collision predictor</a><a class="mc-link" href="/work/black-hole-simulator/">Black hole simulator</a></p>
+    </div>
   </div>
-</div><div class="mc-field">
-  <h2 class="mc-field__name">Artificial intelligence</h2>
-  <div class="mc-field__body">
-    <p>Small models written from scratch, agents that share one vault, and a paper on low-bit reasoning. It does the heavy lifting for everything else on the board.</p>
-    <p class="mc-field__links"><a class="mc-link" href="/work/tinygpt/">TinyGPT</a><a class="mc-link" href="/work/swarm-of-hope/">Swarm of Hope</a><a class="mc-link" href="/work/basalt/">Basalt</a><a class="mc-link" href="/work/multi-agent-study-system/">Multi-agent study system</a><a class="mc-link" href="/work/ostium/">Ostium</a><a class="mc-link" href="/quantization-aware-reasoning-distillation/">The low-bit reasoning paper</a></p>
+</section>
+<section class="mc-scene mc-scene--right" data-scene="ai" style="--scene:#e4007c" aria-labelledby="f-ai">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="A small neural network whose nodes and links light up layer by layer."></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-ai">Artificial intelligence</h2>
+      <p>Small models written from scratch, agents that share one vault, and a paper on low-bit reasoning. It does the heavy lifting for everything else.</p>
+      <p class="mc-field__links"><a class="mc-link" href="/work/tinygpt/">TinyGPT</a><a class="mc-link" href="/work/swarm-of-hope/">Swarm of Hope</a><a class="mc-link" href="/work/basalt/">Basalt</a><a class="mc-link" href="/work/multi-agent-study-system/">Multi-agent study system</a><a class="mc-link" href="/work/ostium/">Ostium</a><a class="mc-link" href="/quantization-aware-reasoning-distillation/">The low-bit reasoning paper</a></p>
+    </div>
   </div>
-</div><div class="mc-field">
-  <h2 class="mc-field__name">Mathematics</h2>
-  <div class="mc-field__body">
-    <p>Math is physics unbound by reality (though reality is sometimes more bizarre and unintuitive). It is the foundation on which I developed my other interests (all of which require it).</p>
-    <p class="mc-field__links"><a class="mc-link" href="/work/tinygpt/">TinyGPT</a><a class="mc-link" href="/work/atlas-collision-predictor/">ATLAS collision predictor</a><a class="mc-link" href="/quantization-aware-reasoning-distillation/">The low-bit reasoning paper</a></p>
+</section>
+<section class="mc-scene mc-scene--left" data-scene="maths" style="--scene:#2b9687" aria-labelledby="f-maths">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="A turning circle whose point draws a sine curve across graph paper."></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-maths">Mathematics</h2>
+      <p>Math is physics unbound by reality (though reality is sometimes more bizarre and unintuitive). It is the foundation on which I developed my other interests (all of which require it).</p>
+      <p class="mc-field__links"><a class="mc-link" href="/work/tinygpt/">TinyGPT</a><a class="mc-link" href="/work/atlas-collision-predictor/">ATLAS collision predictor</a><a class="mc-link" href="/quantization-aware-reasoning-distillation/">The low-bit reasoning paper</a></p>
+    </div>
   </div>
-</div><div class="mc-field">
-  <h2 class="mc-field__name">Writing</h2>
-  <div class="mc-field__body">
-    <p>Where things get written down so they last. A frank commentary on life, the universe and everything on Substack, and notes on one paper a week, turned into summaries I can cite later.</p>
-    <p class="mc-field__links"><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Substack<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Is the world getting uglier?<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="/interests/research/">Weekly paper notes</a></p>
+</section>
+<section class="mc-scene mc-scene--right" data-scene="writing" style="--scene:#5a3fd6" aria-labelledby="f-writing">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="A sentence typed out letter by letter on ruled paper."></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-writing">Writing</h2>
+      <p>Where things get written down so they last. A frank commentary on life, the universe and everything on Substack, and notes on one paper a week, turned into summaries I can cite later.</p>
+      <p class="mc-field__links"><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Substack<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Is the world getting uglier?<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="/interests/research/">Weekly paper notes</a></p>
+    </div>
   </div>
-</div><div class="mc-field">
-  <h2 class="mc-field__name">Design</h2>
-  <div class="mc-field__body">
-    <p>How everything looks when it reaches a person. I think about design, want to work at a design firm to make an impact, and built this site on a design system of my own called Kinetic.</p>
-    <p class="mc-field__links"><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Is the world getting uglier?<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://github.com/Nabhyaraj-Sonagara/Nabhyaraj-Sonagara.github.io" target="_blank" rel="noreferrer">This site's code<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="/work/iris/">Iris</a><a class="mc-link" href="/work/basalt/">Basalt</a></p>
+</section>
+<section class="mc-scene mc-scene--left" data-scene="design" style="--scene:#f08c00" aria-labelledby="f-design">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="Scattered squares, circles and triangles turn and snap onto a layout grid."></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-design">Design</h2>
+      <p>How everything looks when it reaches a person. I think about design, want to work at a design firm to make an impact, and built this site on a design system of my own.</p>
+      <p class="mc-field__links"><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Is the world getting uglier?<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://github.com/Nabhyaraj-Sonagara/Nabhyaraj-Sonagara.github.io" target="_blank" rel="noreferrer">This site's code<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="/work/iris/">Iris</a><a class="mc-link" href="/work/basalt/">Basalt</a></p>
+    </div>
   </div>
-</div><div class="mc-field">
-  <h2 class="mc-field__name">Fintech</h2>
-  <div class="mc-field__body">
-    <p>Money is a universal system of trust. Studying how markets behave intrigued me, so I created a neural network to predict market behavior and make paper trades.</p>
-    
+</section>
+<section class="mc-scene mc-scene--right" data-scene="fintech" style="--scene:#895528" aria-labelledby="f-fintech">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="A price line climbs from left to right with a pair of bull's horns at its tip."></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-fintech">Fintech</h2>
+      <p>Money is a universal system of trust. Studying how markets behave intrigued me, so I created a neural network to predict market behavior and make paper trades.</p>
+      
+    </div>
   </div>
-</div></div>
+</section>
+
+<section class="mc-band" aria-label="Research and writing"><div class="mc-wrap">
   <div class="mc-actions"><a class="mc-btn mc-btn--primary" href="/interests/research/" >Research and writing<span aria-hidden="true">→</span></a></div>
 </div></section>
 
@@ -104,5 +128,6 @@
 <div class="mc-toast" id="toast" role="status" hidden></div>
 <script src="/assets/mc/bundle.js?v=ea3b07a1e9" defer></script>
 <script src="/assets/mc/site.js?v=50ae0e4db2" defer></script>
+<script src="/assets/mc/interests.js?v=ddec3955be" defer></script>
 </body>
 </html>

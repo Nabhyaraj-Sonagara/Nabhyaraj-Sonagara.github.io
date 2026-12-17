@@ -219,7 +219,7 @@ export const fields = {
   },
   nodes: [
     { id: "ai", name: "Artificial intelligence", short: "AI", part: "GPU", ref: "GPU0",
-      text: "Small models written from scratch, agents that share one vault, and a paper on low-bit reasoning. It does the heavy lifting for everything else on the board.",
+      text: "Small models written from scratch, agents that share one vault, and a paper on low-bit reasoning. It does the heavy lifting for everything else.",
       related: ["tinygpt", "swarm-of-hope", "basalt", "multi-agent-study-system", "agent-referendum", "fine-print-reader", "ostium", PAPER] },
     { id: "maths", name: "Mathematics", short: "Mathematics", part: "RAM", ref: "DIMM1",
       text: "Math is physics unbound by reality (though reality is sometimes more bizarre and unintuitive). It is the foundation on which I developed my other interests (all of which require it).",
@@ -228,7 +228,7 @@ export const fields = {
       text: "Where things get written down so they last. A frank commentary on life, the universe and everything on Substack, and notes on one paper a week, turned into summaries I can cite later.",
       related: [{ title: "Substack", href: "https://substack.com/@nabhyaraj", kind: "Writing" }, ESSAY, { title: "Weekly paper notes", href: "/interests/research/", kind: "Notes" }] },
     { id: "design", name: "Design", short: "Design", part: "LCD", ref: "LCD1",
-      text: "How everything looks when it reaches a person. I think about design, want to work at a design firm to make an impact, and built this site on a design system of my own called Kinetic.",
+      text: "How everything looks when it reaches a person. I think about design, want to work at a design firm to make an impact, and built this site on a design system of my own.",
       related: [ESSAY, { title: "This site's code", href: "https://github.com/Nabhyaraj-Sonagara/Nabhyaraj-Sonagara.github.io", kind: "Code" }, "iris", "basalt"] },
     { id: "fintech", name: "Fintech", short: "Fintech", part: "PSU", ref: "PSU1",
       text: "Money is a universal system of trust. Studying how markets behave intrigued me, so I created a neural network to predict market behavior and make paper trades.",

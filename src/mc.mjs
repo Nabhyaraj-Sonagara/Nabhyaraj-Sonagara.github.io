@@ -42,7 +42,7 @@ export const tag = (t, variant) => `<span class="mc-tag${variant ? " mc-tag--" +
 // `behind` is one word set huge in Cormorant on the layer behind the photo; with no `title` it is the page's heading.
 export function hero({ top = [], title, photo, line, copy, actions = "", cell, ground = "radial", behind = "" }) {
   const [left = "", right = ""] = top;
-  return `<section class="mc-hero${behind ? " mc-hero--behind" : ""}" data-ink="${photo.ink || "auto"}" data-ground="${ground}"${cell ? ` data-cell="${cell}"` : ""} aria-labelledby="hero-title">
+  return `<section class="mc-hero${behind ? " mc-hero--behind" : ""}${behind.length > 8 ? " mc-hero--behind-long" : ""}" data-ink="${photo.ink || "auto"}" data-ground="${ground}"${cell ? ` data-cell="${cell}"` : ""} aria-labelledby="hero-title">
   ${left || right ? `<div class="mc-hero__top"><span class="eyebrow">${esc(left)}</span><span class="eyebrow mc-muted">${esc(right)}</span></div>` : ""}
   ${title ? `<h1 class="display-xl mc-hero__head" id="hero-title">${esc(title)}</h1>` : ""}
   <div class="mc-hero__stage">
@@ -124,7 +124,7 @@ function foot() {
 <div class="mc-toast" id="toast" role="status" hidden></div>`;
 }
 
-export function page({ path, title, description = site.description, active, body, ink = "#00a0dc", jsonld = "", extraHead = "" }) {
+export function page({ path, title, description = site.description, active, body, ink = "#00a0dc", jsonld = "", extraHead = "", scripts = [] }) {
   const url = site.url + path;
   const full = path === "/" ? title : `${title} — ${site.name}`;
   return `<!doctype html>
@@ -162,7 +162,7 @@ ${body}
 </main>
 ${foot()}
 <script src="${asset("mc/bundle.js")}" defer></script>
-<script src="${asset("mc/site.js")}" defer></script>
+<script src="${asset("mc/site.js")}" defer></script>${scripts.map((n) => `\n<script src="${asset(n)}" defer></script>`).join("")}
 </body>
 </html>
 `;

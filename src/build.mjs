@@ -262,22 +262,37 @@ ${mcContact()}`,
   });
 });
 
-// Interests: the bull, then each interest with its text and the work wired to it (the board is in /legacy/kinetic/).
-const interestRow = (f) => `<div class="mc-field">
-  <h2 class="mc-field__name">${esc(f.name)}</h2>
-  <div class="mc-field__body">
-    <p>${esc(f.text)}</p>
-    ${f.related.length ? `<p class="mc-field__links">${f.related.map((r) => mc.link(r.title, r.href)).join("")}</p>` : ""}
+// Interests: the bull in front of the heading, then one pinned scroll scene per interest: an ASCII
+// animation over a halftone dot field in the interest's own colour (assets/mc/interests.js).
+// The circuit board stays in /legacy/kinetic/.
+const sceneColour = { physics: "#00a0dc", ai: "#e4007c", maths: "#2b9687", writing: "#5a3fd6", design: "#f08c00", fintech: "#895528" };
+const sceneLabel = {
+  physics: "Two protons fly in from either side, collide in the middle and spray curved particle tracks.",
+  ai: "A small neural network whose nodes and links light up layer by layer.",
+  maths: "A turning circle whose point draws a sine curve across graph paper.",
+  writing: "A sentence typed out letter by letter on ruled paper.",
+  design: "Scattered squares, circles and triangles turn and snap onto a layout grid.",
+  fintech: "A price line climbs from left to right with a pair of bull's horns at its tip.",
+};
+const interestScene = (f, i) => `<section class="mc-scene mc-scene--${i % 2 ? "right" : "left"}" data-scene="${f.id}" style="--scene:${sceneColour[f.id]}" aria-labelledby="f-${f.id}">
+  <div class="mc-scene__stage">
+    <canvas class="mc-scene__art" role="img" aria-label="${esc(sceneLabel[f.id])}"></canvas>
+    <div class="mc-scene__text">
+      <h2 class="mc-scene__name" id="f-${f.id}">${esc(f.name)}</h2>
+      <p>${esc(f.text)}</p>
+      ${f.related.length ? `<p class="mc-field__links">${f.related.map((r) => mc.link(r.title, r.href)).join("")}</p>` : ""}
+    </div>
   </div>
-</div>`;
+</section>`;
 pages["/interests/"] = mc.page({
-  path: "/interests/", active: "/interests/", title: "Interests", ink: heroes.interests.ink,
+  path: "/interests/", active: "/interests/", title: "Interests", ink: heroes.interests.ink, scripts: ["mc/interests.js"],
   description: "Nabhyaraj Sonagara's interests: physics at the core, with AI, mathematics, writing, design and fintech around it, and the work behind each.",
   body: `
-${mc.hero({ title: "*insert cool heading", photo: heroes.interests, cell: 4.5 })}
+${mc.hero({ photo: heroes.interests, cell: 4.5, behind: "*insert cool heading" })}
 
-<section class="mc-band" aria-label="Interests"><div class="mc-wrap">
-  <div class="mc-fields">${[board.core, ...board.nodes].map(interestRow).join("")}</div>
+${[board.core, ...board.nodes].map(interestScene).join("\n")}
+
+<section class="mc-band" aria-label="Research and writing"><div class="mc-wrap">
   <div class="mc-actions">${mc.btn("Research and writing", "/interests/research/", { variant: "primary", arrow: true })}</div>
 </div></section>
 
