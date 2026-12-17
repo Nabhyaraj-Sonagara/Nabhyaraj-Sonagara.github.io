@@ -4,9 +4,13 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, nav, marquee, projects, fields, research, timeline, about, paper, heroes } from "./content.mjs";
+import { site, nav, marquee, projects as allProjects, fields, research, timeline, about, paper, heroes } from "./content.mjs";
 import { visual } from "./visuals.mjs";
 import * as mc from "./mc.mjs";
+
+// Projects marked `dropped` are not built; links to them elsewhere are left as plain text.
+const projects = allProjects.filter((p) => !p.dropped);
+const droppedHrefs = new Set(allProjects.filter((p) => p.dropped).map((p) => `/work/${p.slug}/`));
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Asset links carry a fingerprint of the file, so a deploy never meets a stale cached copy.
@@ -72,7 +76,7 @@ function marqueeBlock() {
 
 // Related work on the Interests board: project slugs become links to their pages.
 function resolve(list) {
-  return list.map((x) => {
+  return list.filter((x) => typeof x !== "string" || !allProjects.find((q) => q.slug === x)?.dropped).map((x) => {
     if (typeof x !== "string") return x;
     const p = projects.find((q) => q.slug === x);
     if (!p) throw new Error("Unknown project in fields: " + x);
@@ -177,6 +181,17 @@ ${scripts.map((s) => `<script src="${asset(s)}" defer></script>`).join("\n")}
 const pages = {};
 const featured = projects.filter((p) => p.featured);
 
+// The closing band on the Mission Control pages.
+function mcContact() {
+  return `<section class="mc-band" aria-labelledby="h-connect"><div class="mc-wrap">
+  <div class="mc-contact">
+    <h2 class="display-l mc-misreg" id="h-connect">Let's connect.</h2>
+    <p class="body-l">I am looking for internships and research work in tech and physics. This address is a real one and I answer it.</p>
+    <div class="mc-actions">${mc.btn("Email me", `mailto:${site.email}`, { variant: "ink", arrow: true })}${mc.btn("Copy address", null, { attrs: `data-copy="${site.email}"` })}</div>
+  </div>
+</div></section>`;
+}
+
 pages["/"] = mc.page({
   path: "/", active: "/", title: `${site.name} — AI, physics, small models`, ink: heroes.home.ink,
   extraHead: '<meta name="google-site-verification" content="2duIK8_yHvdRAUk_NHS0ZqqPsxn8cjbFtzsDW7OteGU">\n',
@@ -213,27 +228,24 @@ ${mc.coverHero({ title: site.name, photo: heroes.home, line: "I build small mode
   ${mc.rows(research.rows)}
 </div></section>
 
-<section class="mc-band" aria-labelledby="h-connect"><div class="mc-wrap">
-  <div class="mc-contact">
-    <h2 class="display-l mc-misreg" id="h-connect">Let's connect.</h2>
-    <p class="body-l">I am looking for internships and research work in tech and physics. This address is a real one and I answer it.</p>
-    <div class="mc-actions">${mc.btn("Email me", `mailto:${site.email}`, { variant: "ink", arrow: true })}${mc.btn("Copy address", null, { attrs: `data-copy="${site.email}"` })}</div>
-  </div>
-</div></section>`,
+${mcContact()}`,
 });
 
-pages["/work/"] = page({
-  path: "/work/", active: "/work/", title: "Work",
+pages["/work/"] = mc.page({
+  path: "/work/", active: "/work/", title: "Work", ink: heroes.work.ink,
   description: `${projects.length} projects by ${site.name}: small models from scratch, particle physics tools, agents, apps and plugins.`,
   body: `
-<section class="hero"><div class="wrap">
-  ${heroTitle("Things I have built.", "built")}
-  <p class="body-lg kn-reveal" style="--d:450ms">From a language model with no framework under it to a particle detector you can fly around. Open any of them for the full write-up.</p>
+${mc.coverHero({ title: "Things I have built.", photo: heroes.work, focus: heroes.work.focus })}
+
+<section class="mc-band mc-intro" aria-label="Introduction"><div class="mc-wrap">
+  <p class="body-l">From a language model with no framework under it to a particle detector you can fly around. Open any of them for the full write-up.</p>
 </div></section>
-<section class="section" style="padding-top:0"><div class="wrap">
-  <div class="cards">${projects.map((p, i) => card(p, i, "h2")).join("")}</div>
+
+<section class="mc-band" aria-label="Projects"><div class="mc-wrap">
+  ${mc.spread(projects, "h2")}
 </div></section>
-${contactLine()}`,
+
+${mcContact()}`,
 });
 
 projects.forEach((p, idx) => {
@@ -383,7 +395,7 @@ pages["/timeline/"] = page({
     <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
     <ol class="tl-list">${timeline.map((t, i) => {
       const x = ext(t.href) ? ' target="_blank" rel="noreferrer"' : "";
-      return `<li class="tl-item kn-reveal" style="--d:${Math.min(i, 3) * 60}ms"><span class="label">${esc(t.when)} · ${esc(t.kind)}</span><a class="row-t" href="${t.href}"${x}>${esc(t.title)}</a><span class="row-d">${esc(t.text)}</span></li>`;
+      return `<li class="tl-item kn-reveal" style="--d:${Math.min(i, 3) * 60}ms"><span class="label">${esc(t.when)} · ${esc(t.kind)}</span>${droppedHrefs.has(t.href) ? `<span class="row-t">${esc(t.title)}</span>` : `<a class="row-t" href="${t.href}"${x}>${esc(t.title)}</a>`}<span class="row-d">${esc(t.text)}</span></li>`;
     }).join("")}</ol>
   </div>
 </div></section>

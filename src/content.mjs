@@ -30,11 +30,15 @@ export const nav = [
 // `alt` describes the photo for screen readers. `levels: false` turns off the auto levels for a flat
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
+  work: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "STAND-IN" }, // STAND-IN until the Work photo arrives
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
   ostium: { src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
   "atlas-collision-predictor": { src: "/assets/heroes/atlas-collision-predictor.webp", ink: "#0300fd", alt: "Collision events plotted as a cloud of red dots above a cloud of blue dots" },
   tinygpt: { src: "/assets/heroes/tinygpt.webp", ink: "#00a0dc", alt: "A small neural network: columns of black nodes joined by fine coloured lines" },
   "multi-agent-study-system": { src: "/assets/heroes/multi-agent-study-system.webp", ink: "#00a0dc", alt: "A glossy black sphere" },
+  basalt: { src: "/assets/heroes/basalt.webp", ink: "#00a0dc", alt: "Basalt's logo: a stone column in two drums" },
+  "swarm-of-hope": { src: "/assets/heroes/swarm-of-hope.webp", ink: "#0f62fe", levels: false, alt: "Swarm of Hope's logo: a carbon atom bonded to four others" },
+  iris: { src: "/assets/heroes/iris.webp", ink: "#00a0dc", alt: "Iris's logo: three rainbow arcs over a dot" },
 };
 
 export const marquee = [
@@ -45,6 +49,7 @@ export const marquee = [
 const gh = (repo) => ({ label: "Code on GitHub", href: `https://github.com/Nabhyaraj-Sonagara/${repo}`, external: true });
 
 // Order here is the order on the Work page. `featured` puts a project on the home page.
+// `dropped` keeps a project's text here but leaves it out of the site (it stays in /legacy/kinetic/).
 export const projects = [
   {
     slug: "ostium", title: "Ostium", date: "Oct 2026", tone: "signal", visual: "ostium", featured: true,
@@ -136,7 +141,7 @@ export const projects = [
     links: [{ label: "The Iris site", href: "/Iris/" }, gh("Iris-Messenger")],
   },
   {
-    slug: "fine-print-reader", title: "Fine Print Reader", date: "Oct 2026", tone: "ink", visual: "finePrint",
+    slug: "fine-print-reader", dropped: true, title: "Fine Print Reader", date: "Oct 2026", tone: "ink", visual: "finePrint",
     tags: ["Claude plugin", "Python", "OpenCV"],
     summary: "A Claude plugin that reads legal documents for you. Send photos of a lease, loan or contract and get back a clean PDF, a plain-language summary and a list of risky clauses, each with the exact quote.",
     notes: [
@@ -160,7 +165,7 @@ export const projects = [
     links: [gh("black-hole-simulator-cpp")],
   },
   {
-    slug: "agent-referendum", title: "Agent Referendum", date: "Aug 2026", tone: "deep", visual: "referendum",
+    slug: "agent-referendum", dropped: true, title: "Agent Referendum", date: "Aug 2026", tone: "deep", visual: "referendum",
     tags: ["Obsidian", "Context design"],
     summary: "A notes vault built as a reference layer for AI agents. They read one brief first, so I never explain myself twice. It is part knowledge base and part operating system for the week.",
     notes: [
@@ -172,7 +177,7 @@ export const projects = [
     links: [],
   },
   {
-    slug: "paper-trading-bots", title: "Paper-trading bots", date: "2026", tone: "ink", visual: "paperTrading",
+    slug: "paper-trading-bots", dropped: true, title: "Paper-trading bots", date: "2026", tone: "ink", visual: "paperTrading",
     tags: ["Python", "Backtesting", "Paper only"],
     summary: "Trading bots trained and run on paper against Indian markets. No real money is involved, so the only thing at risk is my backtest. It is an excuse to learn how a strategy fails before a failure costs anything.",
     notes: [
@@ -184,7 +189,7 @@ export const projects = [
     links: [],
   },
   {
-    slug: "computer-diagnostic-tool", title: "Computer diagnostic tool", date: "Jul 2026", tone: "surface", visual: "diagnostic",
+    slug: "computer-diagnostic-tool", dropped: true, title: "Computer diagnostic tool", date: "Jul 2026", tone: "surface", visual: "diagnostic",
     tags: ["Rust", "ratatui", "Linux"],
     summary: "One of my first Rust programs: a terminal dashboard that shows hardware, CPU, memory and sensor readings, refreshed twice a second on any GNU/Linux machine.",
     notes: [
