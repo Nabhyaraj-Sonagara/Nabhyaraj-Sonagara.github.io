@@ -192,7 +192,7 @@ export function poster(p, photo) {
   // A wide picture sits lower, under the title.
   const [w, h] = webpSize(src);
   return `<section class="mc-poster${dark ? " mc-poster--dark" : ""}${w / h > 1.6 ? " mc-poster--wide" : ""}" style="--poster:${bg}" aria-labelledby="hero-title">
-  <canvas class="mc-poster__print" data-poster="${src}" data-shade="${shade}"${light ? ' data-key="#f6f3ec"' : ""}${photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo.alt)}"></canvas>
+  <canvas class="mc-poster__print" data-poster="${src}" data-shade="${shade}"${light ? ' data-key="#f6f3ec"' : ""}${photo.fx ? ` data-fx="${photo.fx}"` : ""}${photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo.alt)}"></canvas>
   <h1 class="mc-poster__head" id="hero-title">${esc(p.title)}</h1>
   <p class="mc-poster__line">${esc(p.summary)}</p>
   <dl class="mc-poster__facts">${p.sheet.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

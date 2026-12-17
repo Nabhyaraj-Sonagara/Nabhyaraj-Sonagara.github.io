@@ -127,3 +127,13 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
 /* The write-up: plain paragraphs, no headings. */
 .mc-notes { display: grid; gap: var(--space-5); max-width: 40em; }
 .mc-notes p { font-size: 18px; line-height: 1.6; }
+
+/* Plate drift: the colour plate starts out of register and steps into place, on twos (12 fps). */
+.mc-poster__key { mix-blend-mode: multiply; }
+.mc-poster__plate { transform: translate(2px, 2px); }
+.mc-poster__plate.is-printed { animation: mc-plate-drift 667ms steps(8, end) both; }
+@keyframes mc-plate-drift {
+  from { transform: translate(-22px, 16px); }
+  to { transform: translate(2px, 2px); }
+}
+@media (prefers-reduced-motion: reduce) { .mc-poster__plate.is-printed { animation: none; } }

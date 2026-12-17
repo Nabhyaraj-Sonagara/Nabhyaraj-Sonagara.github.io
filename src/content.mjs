@@ -31,12 +31,13 @@ export const nav = [
 // (Ostium, Basalt, Swarm of Hope, Iris); the others are proposals.
 // `posterSrc` is a poster-only version of the picture (ATLAS: its dense core, enlarged; Ostium: the dot
 // darker, so it shows on orange). `grain: "light"` prints the poster's dots light instead of dark (Iris).
+// `fx: "drift"` makes the poster's colour plate step into register on load (on trial on Ostium).
 // `alt` describes the photo for screen readers. `levels: false` turns off the auto levels for a flat
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
   work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
-  ostium: { poster: "#ff4f00", posterSrc: "/assets/heroes/ostium-poster.webp", src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
+  ostium: { poster: "#ff4f00", fx: "drift", posterSrc: "/assets/heroes/ostium-poster.webp", src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
   "atlas-collision-predictor": { poster: "#00a0dc", posterSrc: "/assets/heroes/atlas-collision-predictor-poster.webp", src: "/assets/heroes/atlas-collision-predictor.webp", ink: "#0300fd", alt: "Collision events plotted as a cloud of red dots above a cloud of blue dots" },
   tinygpt: { poster: "#e8508f", src: "/assets/heroes/tinygpt.webp", ink: "#00a0dc", alt: "A small neural network: columns of black nodes joined by fine coloured lines" },
   "multi-agent-study-system": { poster: "#5aa66a", src: "/assets/heroes/multi-agent-study-system.webp", ink: "#00a0dc", alt: "A glossy black sphere" },

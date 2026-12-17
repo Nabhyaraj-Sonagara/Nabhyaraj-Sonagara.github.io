@@ -86,10 +86,23 @@
   });
 
   /* Project poster: the picture as a duotone of the poster's darker shade and black. */
+  /* With data-fx="drift" the colour plate is its own canvas: it starts out of register and
+     steps into place at 12 frames a second (on twos), as the CSS for .mc-poster__plate says. */
   [].forEach.call(doc.querySelectorAll("canvas[data-poster]"), function (canvas) {
-    var img = new Image(), t = 0;
+    var img = new Image(), t = 0, drift = canvas.getAttribute("data-fx") === "drift", plateCanvas = null;
+    if (drift) {
+      plateCanvas = doc.createElement("canvas");
+      plateCanvas.className = "mc-poster__print mc-poster__plate";
+      plateCanvas.setAttribute("aria-hidden", "true");
+      canvas.parentNode.insertBefore(plateCanvas, canvas);
+      canvas.classList.add("mc-poster__key");
+    }
     function draw() {
-      MC.Halftone.render(canvas, img, { cell: 5, misregister: 2, ink: canvas.getAttribute("data-shade"), key: canvas.getAttribute("data-key") || undefined, levels: canvas.getAttribute("data-levels") !== "off" });
+      var o = { cell: 5, misregister: 2, ink: canvas.getAttribute("data-shade"), key: canvas.getAttribute("data-key") || undefined, levels: canvas.getAttribute("data-levels") !== "off" };
+      if (!drift) { MC.Halftone.render(canvas, img, o); return; }
+      MC.Halftone.render(plateCanvas, img, Object.assign({}, o, { mode: "mono", misregister: 0 }));
+      MC.Halftone.render(canvas, img, Object.assign({}, o, { ink: "rgba(0,0,0,0)", misregister: 0 }));
+      plateCanvas.classList.add("is-printed");
     }
     img.onload = draw; img.src = canvas.getAttribute("data-poster");
     if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); }).observe(canvas);
