@@ -35,6 +35,7 @@ export const nav = [
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
   interests: { src: "/assets/heroes/bull.webp", ink: "#895528", alt: "The Charging Bull, the bronze bull of Wall Street, lowering its horns" },
+  research: { src: "/assets/heroes/duck.webp", ink: "#f5b70a", alt: "A yellow rubber duck in a black hat, heart-shaped sunglasses and a gold chain" },
   work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
   ostium: { poster: "#ff4f00", posterSrc: "/assets/heroes/ostium-poster.webp", src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },

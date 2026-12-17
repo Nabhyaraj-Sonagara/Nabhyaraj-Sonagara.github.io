@@ -161,3 +161,15 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
 
 /* A long phrase behind the hero photo wraps over two lines at a smaller size. */
 .mc-hero--behind-long .mc-hero__behind { font-size: clamp(60px, 12vw, 168px); line-height: 0.86; text-align: center; padding: 0 2%; }
+
+/* Research and writing: the research in reading size, then the Substack articles as a plain list of titles. */
+.mc-research { display: grid; gap: var(--space-6); justify-items: start; }
+.mc-research__text { max-width: 60ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; }
+.mc-articles { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; gap: var(--space-6); }
+.mc-article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-5); align-items: baseline; }
+.mc-article a { display: grid; gap: var(--space-1); color: inherit; text-decoration: none; }
+.mc-article__title { font: 600 clamp(28px, 3.4vw, 46px)/1.05 var(--font-serif); letter-spacing: -0.01em; }
+.mc-article a:hover .mc-article__title, .mc-article a:focus-visible .mc-article__title { color: var(--page-ink, var(--ink)); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.mc-article__sub { color: var(--ink-muted); font-size: 16px; }
+.mc-article__date { color: var(--ink-muted); font-size: 14px; white-space: nowrap; }
+@media (max-width: 720px) { .mc-article { grid-template-columns: 1fr; gap: var(--space-1); } .mc-article__date { order: -1; } }

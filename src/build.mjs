@@ -231,7 +231,6 @@ ${mc.coverHero({ title: site.name, photo: heroes.home, line: "I build small mode
 ${mcContact()}`,
 });
 
-const researchWork = ["tinygpt", "atlas-collision-predictor"].map((slug) => projects.find((p) => p.slug === slug));
 pages["/work/"] = mc.page({
   path: "/work/", active: "/work/", title: "Work", ink: heroes.work.ink,
   description: `${projects.length} projects by ${site.name}: small models from scratch, particle physics tools, agents, apps and plugins.`,
@@ -299,25 +298,54 @@ ${[board.core, ...board.nodes].map(interestScene).join("\n")}
 ${mcContact()}`,
 });
 
-pages["/interests/research/"] = page({
-  path: "/interests/research/", active: "/interests/", title: "Research and writing",
-  description: "Research and writing by Nabhyaraj Sonagara: an independent paper on quantization-aware reasoning distillation, essays and weekly paper notes.",
+// The articles on the Research page come from the Substack feed at build time. The last copy read is kept in
+// src/substack.json, so the site still builds, with the articles it last saw, when the feed cannot be reached.
+const SUBSTACK = "https://nabhyaraj.substack.com";
+async function substackPosts() {
+  const cache = join(ROOT, "src", "substack.json");
+  const decode = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+  try {
+    const res = await fetch(`${SUBSTACK}/feed`, { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const xml = await res.text();
+    const field = (item, tag) => decode((item.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`)) || [, ""])[1]);
+    const posts = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => ({
+      title: field(item, "title"), subtitle: field(item, "description"), href: field(item, "link"), date: new Date(field(item, "pubDate")).toISOString().slice(0, 10),
+    })).filter((p) => p.title && p.href);
+    if (!posts.length) throw new Error("no articles in the feed");
+    writeFileSync(cache, JSON.stringify(posts, null, 2) + "\n");
+    return posts;
+  } catch (e) {
+    console.warn(`Substack feed not read (${e.message}); using the last copy in src/substack.json.`);
+    try { return JSON.parse(readFileSync(cache, "utf8")); } catch { return []; }
+  }
+}
+const posts = await substackPosts();
+const month = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+
+pages["/interests/research/"] = mc.page({
+  path: "/interests/research/", active: "/interests/", title: "Research and writing", ink: heroes.research.ink,
+  description: "Research and writing by Nabhyaraj Sonagara: an independent paper on quantization-aware reasoning distillation, and articles on Substack.",
   body: `
-<section class="hero"><div class="wrap">
-  <div class="eyebrow">${textLink("← Interests", "/interests/", false)}</div>
-  ${heroTitle("Research and writing.", "research")}
-  <p class="body-lg kn-reveal" style="--d:450ms">${esc(research.intro)}</p>
-  <div class="row-actions kn-reveal" style="--d:600ms">${btn("Read the paper's record", "/quantization-aware-reasoning-distillation/", { arrow: true })}</div>
+${mc.hero({ photo: heroes.research, cell: 4.5, behind: "Scrawl" })}
+
+<section class="mc-band" aria-label="Research"><div class="mc-wrap mc-research">
+  <p class="mc-research__text">${esc(research.intro)}</p>
+  <div class="mc-actions">${mc.btn("Read the paper's record", "/quantization-aware-reasoning-distillation/", { variant: "primary", arrow: true })}</div>
 </div></section>
-<section class="section"><div class="wrap split">
-  <div>${rows(research.rows)}</div>
-  <div class="aside kn-reveal"><span class="label">Fields</span><p>Artificial intelligence · Physics · Mathematics · Fintech</p><span class="label">Heading for</span><p>${esc(research.headingFor)}</p></div>
+
+<section class="mc-band" aria-labelledby="h-substack"><div class="mc-wrap">
+  ${mc.opener("Substack", mc.link("nabhyaraj.substack.com", SUBSTACK), "h-substack")}
+  ${posts.length ? `<ol class="mc-articles">${posts.map((p) => `
+    <li class="mc-article"><a href="${esc(p.href)}" target="_blank" rel="noopener">
+      <span class="mc-article__title">${esc(p.title)}</span>${p.subtitle ? `<span class="mc-article__sub">${esc(p.subtitle)}</span>` : ""}
+    </a><time class="mc-article__date" datetime="${p.date}">${month(p.date)}</time></li>`).join("")}
+  </ol>` : ""}
 </div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">Where it shows up in the work</h2>${textLink("All projects", "/work/", false)}</div>
-  <div class="cards">${researchWork.map((p, i) => card(p, i)).join("")}</div>
-</div></section>
-<section class="section"><div class="wrap"><div class="rows">${interestsLink("Back to the board")}</div></div></section>`,
+
+${mcContact()}`,
 });
 
 pages["/quantization-aware-reasoning-distillation/"] = page({
