@@ -25,7 +25,7 @@
 <link rel="preload" href="/assets/mc/fonts/Cormorant-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mc/tokens.css?v=a7427d888b">
 <link rel="stylesheet" href="/assets/mc/bundle.css?v=a0cbd2acde">
-<link rel="stylesheet" href="/assets/mc/site.css?v=a3a4163a1f">
+<link rel="stylesheet" href="/assets/mc/site.css?v=9ec030f649">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nabhyaraj Sonagara","url":"https://nabhyaraj-sonagara.github.io/","image":"https://nabhyaraj-sonagara.github.io/og.png","description":"Student of AI, physics and mathematics. Writes machine learning from scratch.","homeLocation":{"@type":"Place","name":"Ahmedabad, India"},"knowsAbout":["Machine learning","Quantization","Language models","Experimental physics","Particle physics","Mathematics"],"sameAs":["https://github.com/Nabhyaraj-Sonagara","https://www.linkedin.com/in/nabhyaraj-sonagara-9624b4419/","https://substack.com/@nabhyaraj"]}</script>
 </head>
 <body class="mc-page">
@@ -36,69 +36,62 @@
 </nav>
 <main id="main">
 
-<section class="mc-hero" data-ink="#398cc6" data-ground="radial" aria-labelledby="hero-title">
-  <div class="mc-hero__top"><span class="eyebrow">Open to internships in tech and physics</span><span class="eyebrow mc-muted">Ahmedabad, India</span></div>
-  <h1 class="display-xl mc-hero__head" id="hero-title">Nabhyaraj Sonagara</h1>
-  <div class="mc-hero__stage">
-    <canvas class="mc-hero__ground" aria-hidden="true"></canvas>
-    <canvas class="mc-hero__photo" role="img" aria-label="A pastel drawing of the sun breaking through clouds over a green hill with a lone tree"></canvas>
-    <img data-hero src="/assets/heroes/home.webp" alt="A pastel drawing of the sun breaking through clouds over a green hill with a lone tree">
+<section class="mc-cover" aria-labelledby="hero-title">
+  <canvas class="mc-cover__print" data-print="/assets/heroes/home.webp" data-focus="30% 62%" data-cell="4.5" role="img" aria-label="A pastel drawing of the sun breaking through clouds over a green hill with a lone tree"></canvas>
+  <div class="mc-cover__text">
+    <h1 class="display-xl mc-cover__head" id="hero-title">Nabhyaraj Sonagara</h1>
+    <p class="ad-xl mc-cover__line">I build small models and sharp tools.</p>
   </div>
-  <p class="ad-xl mc-hero__line">I build small models and sharp tools.</p>
-  <p class="mc-hero__copy">Hey, I'm Nabhyaraj. I like studying physics, AI and writing opinionated articles to express myself. I am proficient in Python and am mastering C++. I also use (and highly reccomend) Omarchy linux (Arch, by the way ;)</p>
-  <div class="mc-hero__actions"><a class="mc-btn mc-btn--primary" href="/work/" >See the work<span aria-hidden="true">→</span></a><a class="mc-btn" href="/contact/" >Get in touch</a></div>
 </section>
 
-<section class="mc-band" aria-label="Currently"><div class="mc-wrap">
-  <div class="mc-section"><h2 class="mc-section__label">Currently</h2><div class="mc-section__body mc-section__body--one"><p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
+<section class="mc-band mc-intro" aria-label="Introduction"><div class="mc-wrap">
+  <p class="body-l">Hey, I'm Nabhyaraj. I like studying physics, AI and writing opinionated articles to express myself. I am proficient in Python and am mastering C++. I also use (and highly reccomend) Omarchy linux (Arch, by the way ;)</p>
+  <div class="mc-actions"><a class="mc-btn mc-btn--primary" href="/work/" >See the work<span aria-hidden="true">→</span></a><a class="mc-btn" href="/contact/" >Get in touch</a></div>
+</div></section>
+
+<section class="mc-band" aria-label="What I am doing now"><div class="mc-wrap">
+  <div class="mc-now">
+    <p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
     <p>Quantizing TinyGPT using the same methods to fit on a microcontroller</p>
-    <p>Opening small businesses to AI agents with Ostium.</p></div></div>
+    <p>Opening small businesses to AI agents with Ostium.</p>
+  </div>
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-work"><div class="mc-wrap">
   <div class="mc-opener"><h2 class="display-l" id="h-work">Magnum Opuses (Opi?)</h2><a class="mc-link" href="/work/">All 12 projects</a></div>
-  <div class="mc-cards"><a class="mc-card" href="/work/ostium/">
-  <div class="mc-card__art"><canvas data-photo="/assets/heroes/ostium.webp" data-levels="off" role="img" aria-label="Ostium's logo: a doorway with an orange dot"></canvas></div>
-  <div class="mc-card__body">
-    <span class="mc-card__no">No. 01 · Oct 2026</span>
-    <h3 class="mc-card__title">Ostium</h3>
-    <p class="mc-card__meta">Ostium makes small businesses usable by AI agents. Agents can book, shop and send enquiries for a customer, and a free scan grades any business site on how ready it is for them.</p>
-    <div class="mc-card__tags"><span class="mc-tag">Next.js</span><span class="mc-tag">MCP</span><span class="mc-tag">Postgres</span></div>
-  </div>
-</a><a class="mc-card" href="/work/atlas-collision-predictor/">
-  <div class="mc-card__art"><canvas data-photo="/assets/heroes/atlas-collision-predictor.webp" role="img" aria-label="Collision events plotted as a cloud of red dots above a cloud of blue dots"></canvas></div>
-  <div class="mc-card__body">
-    <span class="mc-card__no">No. 02 · Aug 2026</span>
-    <h3 class="mc-card__title">ATLAS collision predictor</h3>
-    <p class="mc-card__meta">A 3D viewer for proton–proton collisions in the style of CERN's ATLAS detector, with a C++ engine that scores each event as signal or background. Trained on real ATLAS Open Data.</p>
-    <div class="mc-card__tags"><span class="mc-tag">C++17</span><span class="mc-tag">NumPy</span><span class="mc-tag">OpenGL</span></div>
-  </div>
-</a><a class="mc-card" href="/work/tinygpt/">
-  <div class="mc-card__art"><canvas data-photo="/assets/heroes/tinygpt.webp" role="img" aria-label="A small neural network: columns of black nodes joined by fine coloured lines"></canvas></div>
-  <div class="mc-card__body">
-    <span class="mc-card__no">No. 03 · 2026</span>
-    <h3 class="mc-card__title">TinyGPT</h3>
-    <p class="mc-card__meta">A language model of about 30 million parameters, written from scratch in Python and NumPy. Attention, optimiser and tokeniser are all hand-written. It is small enough to run on a Raspberry Pi, and microcontrollers are the next target.</p>
-    <div class="mc-card__tags"><span class="mc-tag">Python</span><span class="mc-tag">NumPy</span><span class="mc-tag">No frameworks</span></div>
-  </div>
-</a><a class="mc-card" href="/work/multi-agent-study-system/">
-  <div class="mc-card__art"><canvas data-photo="/assets/heroes/multi-agent-study-system.webp" role="img" aria-label="A glossy black sphere"></canvas></div>
-  <div class="mc-card__body">
-    <span class="mc-card__no">No. 04 · Sept 2026</span>
-    <h3 class="mc-card__title">Multi-agent study system</h3>
-    <p class="mc-card__meta">Four agents that share one job: capture notes by voice, quiz me on them, find the topics I have not covered, and turn a lecture into a study guide. Built in one sitting for a Multi-App AI Agent Hackathon, where it got an honorable mention.</p>
-    <div class="mc-card__tags"><span class="mc-tag mc-tag--ink">Honorable mention</span><span class="mc-tag">Agents</span><span class="mc-tag">Voice</span><span class="mc-tag">Obsidian</span></div>
-  </div>
+  <div class="mc-spread"><a class="mc-spread__item mc-spread__item--left" href="/work/ostium/">
+  <span class="mc-spread__art" style="aspect-ratio:1616 / 2014"><canvas data-photo="/assets/heroes/ostium.webp" data-levels="off" role="img" aria-label="Ostium's logo: a doorway with an orange dot"></canvas></span>
+  <span class="mc-spread__text">
+    <h3 class="mc-spread__title">Ostium</h3>
+    <span class="mc-spread__meta">Ostium makes small businesses usable by AI agents. Agents can book, shop and send enquiries for a customer, and a free scan grades any business site on how ready it is for them.</span>
+  </span>
+</a><a class="mc-spread__item mc-spread__item--right" href="/work/atlas-collision-predictor/">
+  <span class="mc-spread__art" style="aspect-ratio:485 / 408"><canvas data-photo="/assets/heroes/atlas-collision-predictor.webp" role="img" aria-label="Collision events plotted as a cloud of red dots above a cloud of blue dots"></canvas></span>
+  <span class="mc-spread__text">
+    <h3 class="mc-spread__title">ATLAS collision predictor</h3>
+    <span class="mc-spread__meta">A 3D viewer for proton–proton collisions in the style of CERN's ATLAS detector, with a C++ engine that scores each event as signal or background. Trained on real ATLAS Open Data.</span>
+  </span>
+</a><a class="mc-spread__item mc-spread__item--left" href="/work/tinygpt/">
+  <span class="mc-spread__art" style="aspect-ratio:523 / 587"><canvas data-photo="/assets/heroes/tinygpt.webp" role="img" aria-label="A small neural network: columns of black nodes joined by fine coloured lines"></canvas></span>
+  <span class="mc-spread__text">
+    <h3 class="mc-spread__title">TinyGPT</h3>
+    <span class="mc-spread__meta">A language model of about 30 million parameters, written from scratch in Python and NumPy. Attention, optimiser and tokeniser are all hand-written. It is small enough to run on a Raspberry Pi, and microcontrollers are the next target.</span>
+  </span>
+</a><a class="mc-spread__item mc-spread__item--right" href="/work/multi-agent-study-system/">
+  <span class="mc-spread__art" style="aspect-ratio:395 / 395"><canvas data-photo="/assets/heroes/multi-agent-study-system.webp" role="img" aria-label="A glossy black sphere"></canvas></span>
+  <span class="mc-spread__text">
+    <h3 class="mc-spread__title">Multi-agent study system</h3>
+    <span class="mc-spread__meta">Four agents that share one job: capture notes by voice, quiz me on them, find the topics I have not covered, and turn a lecture into a study guide. Built in one sitting for a Multi-App AI Agent Hackathon, where it got an honorable mention.</span>
+  </span>
 </a></div>
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-research"><div class="mc-wrap">
   <div class="mc-opener"><h2 class="display-l" id="h-research">Research and writing</h2><a class="mc-link" href="/interests/research/">More under Interests</a></div>
-  <div class="mc-rows"><a class="mc-row" href="/quantization-aware-reasoning-distillation/"><span class="mc-row__when label">In progress</span><span class="mc-row__main"><span class="mc-row__title">Quantization-aware reasoning distillation</span><span class="mc-row__text">The working record of the paper: the question, why it is worth asking, and what is still open.</span></span><span class="mc-row__kind"><span class="mc-tag">Paper</span></span></a><a class="mc-row" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer"><span class="mc-row__when label">Oct 2026</span><span class="mc-row__main"><span class="mc-row__title">Is the world getting uglier?</span><span class="mc-row__text">An essay on design and aesthetics, written from Ahmedabad. On Substack.</span></span><span class="mc-row__kind"><span class="mc-tag">Essay</span></span></a><a class="mc-row" href="/contact/"><span class="mc-row__when label">Weekly</span><span class="mc-row__main"><span class="mc-row__title">Paper notes</span><span class="mc-row__text">Reading notes on one paper a week, turned into structured summaries I can cite later.</span></span><span class="mc-row__kind"><span class="mc-tag">Notes</span></span></a></div>
+  <div class="mc-rows"><a class="mc-row" href="/quantization-aware-reasoning-distillation/"><span class="mc-row__title">Quantization-aware reasoning distillation</span><span class="mc-row__text">The working record of the paper: the question, why it is worth asking, and what is still open.</span></a><a class="mc-row" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer"><span class="mc-row__title">Is the world getting uglier?</span><span class="mc-row__text">An essay on design and aesthetics, written from Ahmedabad. On Substack.</span></a><a class="mc-row" href="/contact/"><span class="mc-row__title">Paper notes</span><span class="mc-row__text">Reading notes on one paper a week, turned into structured summaries I can cite later.</span></a></div>
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-connect"><div class="mc-wrap">
-  <div class="mc-opener"></div>
   <div class="mc-contact">
     <h2 class="display-l mc-misreg" id="h-connect">Let's connect.</h2>
     <p class="body-l">I am looking for internships and research work in tech and physics. This address is a real one and I answer it.</p>
@@ -108,10 +101,10 @@
 </main>
 <footer class="mc-wrap mc-foot">
   <div class="mc-foot__links"><a class="mc-link" href="https://github.com/Nabhyaraj-Sonagara" target="_blank" rel="noreferrer">GitHub<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://www.linkedin.com/in/nabhyaraj-sonagara-9624b4419/" target="_blank" rel="noreferrer">LinkedIn<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://substack.com/@nabhyaraj" target="_blank" rel="noreferrer">Substack<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="mailto:snabhyaraj@gmail.com">Email</a></div>
-  <div class="mc-folio"><span>Built with love, by Nabhyaraj and Claude · Ahmedabad · Last updated December 2026</span><span class="mc-folio__no">1.0</span></div>
+  <div class="mc-folio"><span>Built with love, by Nabhyaraj and Claude · Ahmedabad · Last updated December 2026</span></div>
 </footer>
 <div class="mc-toast" id="toast" role="status" hidden></div>
 <script src="/assets/mc/bundle.js?v=ea3b07a1e9" defer></script>
-<script src="/assets/mc/site.js?v=61e567e019" defer></script>
+<script src="/assets/mc/site.js?v=db1e632d64" defer></script>
 </body>
 </html>

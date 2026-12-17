@@ -178,7 +178,7 @@ const pages = {};
 const featured = projects.filter((p) => p.featured);
 
 pages["/"] = mc.page({
-  path: "/", active: "/", title: `${site.name} — AI, physics, small models`, ink: heroes.home.ink, folio: "1.0",
+  path: "/", active: "/", title: `${site.name} — AI, physics, small models`, ink: heroes.home.ink,
   extraHead: '<meta name="google-site-verification" content="2duIK8_yHvdRAUk_NHS0ZqqPsxn8cjbFtzsDW7OteGU">\n',
   jsonld: `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Person", name: site.name, url: site.url + "/", image: site.url + "/og.png",
@@ -188,24 +188,24 @@ pages["/"] = mc.page({
     sameAs: Object.values(site.links),
   })}</script>\n`,
   body: `
-${mc.hero({
-  top: ["Open to internships in tech and physics", site.city],
-  title: site.name,
-  photo: heroes.home,
-  line: "I build small models and sharp tools.",
-  copy: "Hey, I'm Nabhyaraj. I like studying physics, AI and writing opinionated articles to express myself. I am proficient in Python and am mastering C++. I also use (and highly reccomend) Omarchy linux (Arch, by the way ;)",
-  actions: mc.btn("See the work", "/work/", { variant: "primary", arrow: true }) + mc.btn("Get in touch", "/contact/"),
-})}
+${mc.coverHero({ title: site.name, photo: heroes.home, line: "I build small models and sharp tools.", focus: "30% 62%" })}
 
-<section class="mc-band" aria-label="Currently"><div class="mc-wrap">
-  ${mc.section("Currently", `<p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
+<section class="mc-band mc-intro" aria-label="Introduction"><div class="mc-wrap">
+  <p class="body-l">Hey, I'm Nabhyaraj. I like studying physics, AI and writing opinionated articles to express myself. I am proficient in Python and am mastering C++. I also use (and highly reccomend) Omarchy linux (Arch, by the way ;)</p>
+  <div class="mc-actions">${mc.btn("See the work", "/work/", { variant: "primary", arrow: true })}${mc.btn("Get in touch", "/contact/")}</div>
+</div></section>
+
+<section class="mc-band" aria-label="What I am doing now"><div class="mc-wrap">
+  <div class="mc-now">
+    <p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
     <p>Quantizing TinyGPT using the same methods to fit on a microcontroller</p>
-    <p>Opening small businesses to AI agents with Ostium.</p>`, { one: true })}
+    <p>Opening small businesses to AI agents with Ostium.</p>
+  </div>
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-work"><div class="mc-wrap">
   ${mc.opener("Magnum Opuses (Opi?)", mc.link(`All ${projects.length} projects`, "/work/"), "h-work")}
-  <div class="mc-cards">${featured.map((p) => mc.card(p, projects.indexOf(p) + 1)).join("")}</div>
+  ${mc.spread(featured)}
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-research"><div class="mc-wrap">
@@ -214,7 +214,6 @@ ${mc.hero({
 </div></section>
 
 <section class="mc-band" aria-labelledby="h-connect"><div class="mc-wrap">
-  <div class="mc-opener"></div>
   <div class="mc-contact">
     <h2 class="display-l mc-misreg" id="h-connect">Let's connect.</h2>
     <p class="body-l">I am looking for internships and research work in tech and physics. This address is a real one and I answer it.</p>

@@ -11,6 +11,16 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const asset = (name) => `/assets/${name}?v=${createHash("sha1").update(readFileSync(join(ROOT, "assets", name))).digest("hex").slice(0, 10)}`;
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ext = (href) => /^https?:/.test(href);
+
+// Width and height of a WebP, read from its header, so a photo keeps its proportions before it loads.
+export function webpSize(src) {
+  const b = readFileSync(join(ROOT, src.replace(/^\//, "")));
+  const t = b.toString("ascii", 12, 16);
+  if (t === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  if (t === "VP8L") { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+  if (t === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  throw new Error("Not a WebP: " + src);
+}
 const target = (href) => (ext(href) ? ' target="_blank" rel="noreferrer"' : "");
 
 /* ---------- components ---------- */
@@ -45,6 +55,19 @@ export function hero({ top = [], title, photo, line, copy, actions = "", cell, g
 </section>`;
 }
 
+// A hero that is entirely one picture, edge to edge, printed in its own colours as halftone dots,
+// with the headline and the ad line on top of it. `focus` is the point of the picture kept in view;
+// `cell` is the dot pitch in px (4.5 to 5 for a detailed picture, as the design system says).
+export function coverHero({ title, photo, line, focus = "50% 50%", cell = 4.5 }) {
+  return `<section class="mc-cover" aria-labelledby="hero-title">
+  <canvas class="mc-cover__print" data-print="${photo.src}" data-focus="${focus}" data-cell="${cell}" role="img" aria-label="${esc(photo.alt)}"></canvas>
+  <div class="mc-cover__text">
+    <h1 class="display-xl mc-cover__head" id="hero-title">${esc(title)}</h1>
+    ${line ? `<p class="ad-xl mc-cover__line">${esc(line)}</p>` : ""}
+  </div>
+</section>`;
+}
+
 // The NASA-manual section opener: hairline, bold label on the left, text on the right.
 export function section(label, bodyHtml, { one = false } = {}) {
   return `<div class="mc-section"><h2 class="mc-section__label">${esc(label)}</h2><div class="mc-section__body${one ? " mc-section__body--one" : ""}">${bodyHtml}</div></div>`;
@@ -55,23 +78,26 @@ export function opener(title, linkHtml = "", id = "") {
   return `<div class="mc-opener"><h2 class="display-l"${id ? ` id="${id}"` : ""}>${esc(title)}</h2>${linkHtml}</div>`;
 }
 
-export function card(p, number, headingLevel = "h3") {
-  const photo = heroes[p.slug];
-  return `<a class="mc-card" href="/work/${p.slug}/">
-  <div class="mc-card__art"><canvas data-photo="${photo ? photo.src : ""}"${photo && photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo ? photo.alt : p.title)}"></canvas></div>
-  <div class="mc-card__body">
-    <span class="mc-card__no">No. ${String(number).padStart(2, "0")} · ${esc(p.date)}</span>
-    <${headingLevel} class="mc-card__title">${esc(p.title)}</${headingLevel}>
-    <p class="mc-card__meta">${esc(p.summary)}</p>
-    <div class="mc-card__tags">${p.badge ? tag(p.badge, "ink") : ""}${p.tags.map((t) => tag(t)).join("")}</div>
-  </div>
+// Projects as a magazine spread: no boxes, each halftone printed straight on the paper,
+// alternating sides and sizes so they read as a page, not a grid of cards.
+export function spread(list, headingLevel = "h3") {
+  return `<div class="mc-spread">${list.map((p, i) => {
+    const photo = heroes[p.slug];
+    const [w, h] = photo ? webpSize(photo.src) : [4, 3];
+    return `<a class="mc-spread__item mc-spread__item--${i % 2 ? "right" : "left"}" href="/work/${p.slug}/">
+  <span class="mc-spread__art" style="aspect-ratio:${w} / ${h}"><canvas data-photo="${photo ? photo.src : ""}"${photo && photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo ? photo.alt : p.title)}"></canvas></span>
+  <span class="mc-spread__text">
+    <${headingLevel} class="mc-spread__title">${esc(p.title)}</${headingLevel}>
+    <span class="mc-spread__meta">${esc(p.summary)}</span>
+  </span>
 </a>`;
+  }).join("")}</div>`;
 }
 
-// Rows on the NASA grid: when | title and text | kind.
+// Rows: a serif title with one line of text under it.
 export function rows(list) {
   return `<div class="mc-rows">${list.map((r) => {
-    const inner = `<span class="mc-row__when label">${esc(r.when)}</span><span class="mc-row__main"><span class="mc-row__title">${esc(r.title)}</span><span class="mc-row__text">${esc(r.text)}</span></span><span class="mc-row__kind">${tag(r.kind)}</span>`;
+    const inner = `<span class="mc-row__title">${esc(r.title)}</span><span class="mc-row__text">${esc(r.text)}</span>`;
     return r.href ? `<a class="mc-row" href="${r.href}"${target(r.href)}>${inner}</a>` : `<div class="mc-row">${inner}</div>`;
   }).join("")}</div>`;
 }
@@ -86,15 +112,15 @@ function navBar(active) {
 </nav>`;
 }
 
-function foot(folioNo) {
+function foot() {
   return `<footer class="mc-wrap mc-foot">
   <div class="mc-foot__links">${link("GitHub", site.links.github)}${link("LinkedIn", site.links.linkedin)}${link("Substack", site.links.substack)}${link("Email", "mailto:" + site.email)}</div>
-  <div class="mc-folio"><span>Built with love, by Nabhyaraj and Claude · Ahmedabad · Last updated ${site.updated}</span><span class="mc-folio__no">${folioNo}</span></div>
+  <div class="mc-folio"><span>Built with love, by Nabhyaraj and Claude · Ahmedabad · Last updated ${site.updated}</span></div>
 </footer>
 <div class="mc-toast" id="toast" role="status" hidden></div>`;
 }
 
-export function page({ path, title, description = site.description, active, body, ink = "#00a0dc", folio = "", jsonld = "", extraHead = "" }) {
+export function page({ path, title, description = site.description, active, body, ink = "#00a0dc", jsonld = "", extraHead = "" }) {
   const url = site.url + path;
   const full = path === "/" ? title : `${title} — ${site.name}`;
   return `<!doctype html>
@@ -130,7 +156,7 @@ ${navBar(active)}
 <main id="main">
 ${body}
 </main>
-${foot(folio)}
+${foot()}
 <script src="${asset("mc/bundle.js")}" defer></script>
 <script src="${asset("mc/site.js")}" defer></script>
 </body>
