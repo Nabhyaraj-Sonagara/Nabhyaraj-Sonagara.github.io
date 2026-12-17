@@ -173,3 +173,19 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
 .mc-article__sub { color: var(--ink-muted); font-size: 16px; }
 .mc-article__date { color: var(--ink-muted); font-size: 14px; white-space: nowrap; }
 @media (max-width: 720px) { .mc-article { grid-template-columns: 1fr; gap: var(--space-1); } .mc-article__date { order: -1; } }
+
+/* About: the portrait is pinned while the page scrolls the zoom (assets/mc/about.js); soul.md follows as raw markdown. */
+.mc-soulhero { position: relative; height: 480vh; background: var(--paper-white, #fff); }
+.mc-soulhero__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.mc-soulhero__art { display: block; width: 100%; height: 100%; }
+.mc-soul { padding: var(--space-8) 0 var(--space-9); }
+.mc-soul__file { max-width: 78ch; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.7; }
+.mc-soul__name { font: inherit; font-weight: 700; color: var(--ink-muted); margin: 0 0 var(--space-5); padding-left: 4ch; }
+.mc-soul__lines { list-style: none; margin: 0; padding: 0; counter-reset: line; }
+.mc-soul__line { counter-increment: line; display: grid; grid-template-columns: 4ch minmax(0, 1fr); white-space: pre-wrap; min-height: 1.7em; }
+.mc-soul__line::before { content: counter(line); font-weight: 400; color: var(--ink-muted); opacity: 0.6; text-align: right; padding-right: 1.5ch; user-select: none; }
+.mc-soul__mark { color: var(--page-ink, var(--ink)); font-weight: 700; }
+.mc-soul__line--h { font-weight: 700; }
+.mc-soul__line--q { color: var(--ink-muted); }
+@media (max-width: 720px) { .mc-soul__file { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .mc-soulhero { height: 100svh; } }

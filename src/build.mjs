@@ -346,23 +346,32 @@ ${mc.hero({ photo: heroes.research, cell: 4.5, behind: "Scrawl" })}
 ${mcContact()}`,
 });
 
-pages["/about/"] = page({
-  path: "/about/", active: "/about/", title: "About",
-  description: "About Nabhyaraj Sonagara: a student of AI, physics and mathematics in Ahmedabad who learns by rebuilding things from scratch.",
+// soul.md, shown as raw markdown: each line keeps its markup, with the markers in the page's ink.
+function soulLine(line) {
+  const m = line.match(/^(#{1,6} |> |- )(.*)$/);
+  const kind = !m ? "" : m[1].startsWith("#") ? " mc-soul__line--h" : m[1] === "> " ? " mc-soul__line--q" : " mc-soul__line--li";
+  return `<li class="mc-soul__line${kind}"><span>${m ? `<span class="mc-soul__mark">${esc(m[1])}</span>${esc(m[2])}` : esc(line)}</span></li>`;
+}
+const face = heroes.about;
+pages["/about/"] = mc.page({
+  path: "/about/", active: "/about/", title: "About", ink: face.ink, scripts: ["mc/about.js"],
+  description: "About Nabhyaraj Sonagara: a work ethic and values, written down as soul.md.",
   body: `
-<section class="hero"><div class="wrap">
-  ${heroTitle("I learn by rebuilding.", "rebuilding")}
-</div></section>
-<section class="section" style="padding-top:0"><div class="wrap split">
-  <div class="prose kn-reveal">${about.paras.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
-  <div class="aside kn-reveal" style="--d:120ms">
-    <span class="label">Tools I use</span><p>${esc(about.tools)}</p>
-    <span class="label">Ask me about</span><p>${esc(about.askMe)}</p>
-    <span class="label">Heading for</span><p>${esc(research.headingFor)}</p>
+<section class="mc-soulhero" aria-label="Portrait">
+  <div class="mc-soulhero__stage">
+    <canvas class="mc-soulhero__art" role="img" aria-label="${esc(face.alt)}. Scrolling zooms into the right eye, where the white of the eye reads soul.md."
+      data-src="${face.src}" data-ink="${face.ink}" data-eye="${face.eye}" data-iris="${face.iris}" data-word="${face.word}"></canvas>
+  </div>
+</section>
+
+<section class="mc-soul" aria-labelledby="soul-title"><div class="mc-wrap">
+  <div class="mc-soul__file">
+    <h1 class="mc-soul__name" id="soul-title">soul.md</h1>
+    <ol class="mc-soul__lines">${about.soul.replace(/\n+$/, "").split("\n").map(soulLine).join("")}</ol>
   </div>
 </div></section>
-<section class="section"><div class="wrap"><div class="rows">${interestsLink()}</div></div></section>
-${contactLine()}`,
+
+${mcContact()}`,
 });
 
 pages["/contact/"] = page({

@@ -34,6 +34,9 @@ export const nav = [
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
   interests: { src: "/assets/heroes/bull.webp", ink: "#895528", alt: "The Charging Bull, the bronze bull of Wall Street, lowering its horns" },
+  about: { src: "/assets/heroes/face.webp", ink: "#c65d39", alt: "Nabhyaraj smiling, with dark curly hair",
+    // In the picture's own pixels: the right eye's opening (centre, half-width, half-height), its iris, and the word set in its white.
+    eye: [491, 420, 40, 18], iris: [494, 420, 18.5], word: [464.5, 423, 4.6] },
   research: { src: "/assets/heroes/duck.webp", ink: "#f5b70a", alt: "A yellow rubber duck in a black hat, heart-shaped sunglasses and a gold chain" },
   work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
@@ -260,14 +263,28 @@ export const timeline = [
   { when: "Jul 2026", title: "Wrote my first Rust program", text: "A terminal dashboard for hardware, CPU, memory and sensors.", kind: "Build", href: "/work/computer-diagnostic-tool/" },
 ];
 
+// The About page is soul.md: raw markdown, shown as written. A draft, to be reviewed.
 export const about = {
-  paras: [
-    "I learn by rebuilding. If something looks like magic, I write the smallest honest version of it in plain Python and watch where it breaks. That habit began as curiosity about transformers. It has turned into a model with no framework under it, a study system that runs on agents, and a paper nobody assigned me.",
-    "Physics is the other half. I want to work in AI applications in experimental physics; to make physics more efficient and accessible than ever before.",
-    "Away from the screen I think about design and want to work at a design firm to make an impact. I also play score-chasing deckbuilders, which is where I learned that constraints are what make a thing interesting.",
-  ],
-  tools: "Python · NumPy · C++ (learning) · Rust · Swift · Git · Obsidian · AI agents",
-  askMe: "Tokenizers, low-bit inference, and why reading a book about a 3000 year-old worm-man will change you.",
+  soul: `# soul.md
+
+> How I work. Read this before working with me.
+
+## Work ethic
+
+- I learn by rebuilding. If something looks like magic, I write the smallest honest version of it and watch where it breaks.
+- No framework until I can do without one. TinyGPT is Python and NumPy, every part by hand, because that is how I understand it.
+- Finished means someone else can run it: one command to install, and notes on how it works.
+- I say what is not done. No results before there are results, and the runs that failed get written down too.
+- Constraints make the work interesting. A Raspberry Pi instead of a datacentre, a small budget instead of a big one.
+
+## Values
+
+- Physics asks the questions. AI is how I go after them.
+- Hard things should be accessible: experimental physics, models and tools, for people outside the lab too.
+- Local first. My tools run on my own machines and keep working without the cloud.
+- Design matters. How a thing looks when it reaches a person is part of whether it works.
+- Honest over impressive. A rough edge I can explain beats a claim I cannot back.
+`,
 };
 
 // The paper page was taken off the site (it stays in /legacy/kinetic/); this text is kept but not built.
