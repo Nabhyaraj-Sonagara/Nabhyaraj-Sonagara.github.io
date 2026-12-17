@@ -34,6 +34,7 @@ export const nav = [
 // `alt` describes the photo for screen readers. `levels: false` turns off the auto levels for a flat
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
+  interests: { src: "/assets/heroes/bull.webp", ink: "#895528", alt: "The Charging Bull, the bronze bull of Wall Street, lowering its horns" },
   work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
   ostium: { poster: "#ff4f00", posterSrc: "/assets/heroes/ostium-poster.webp", src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },

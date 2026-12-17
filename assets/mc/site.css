@@ -137,3 +137,15 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
   to { transform: translate(2px, 2px); }
 }
 @media (prefers-reduced-motion: reduce) { .mc-poster__plate.is-printed { animation: none; } }
+
+/* Interests: each one as a name in Cormorant beside its text and the work it leads to. No rules. */
+.mc-fields { display: grid; gap: var(--space-8); }
+.mc-field { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+.mc-field__name { grid-column: 1 / span 4; font: 600 clamp(30px, 3.4vw, 44px)/1.05 var(--font-serif); letter-spacing: -0.01em; }
+.mc-field__body { grid-column: 6 / span 6; display: grid; gap: var(--space-4); }
+.mc-field__body p { font-size: 18px; line-height: 1.6; }
+.mc-field__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+@media (max-width: 860px) {
+  .mc-field { grid-template-columns: 1fr; gap: var(--space-3); }
+  .mc-field__name, .mc-field__body { grid-column: 1; }
+}

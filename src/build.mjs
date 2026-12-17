@@ -231,6 +231,7 @@ ${mc.coverHero({ title: site.name, photo: heroes.home, line: "I build small mode
 ${mcContact()}`,
 });
 
+const researchWork = ["tinygpt", "atlas-collision-predictor"].map((slug) => projects.find((p) => p.slug === slug));
 pages["/work/"] = mc.page({
   path: "/work/", active: "/work/", title: "Work", ink: heroes.work.ink,
   description: `${projects.length} projects by ${site.name}: small models from scratch, particle physics tools, agents, apps and plugins.`,
@@ -261,23 +262,28 @@ ${mcContact()}`,
   });
 });
 
-pages["/interests/"] = page({
-  path: "/interests/", active: "/interests/", title: "Interests", bodyClass: "pcb-page", htmlClass: "pcb", scripts: ["board.js"],
-  description: "Nabhyaraj Sonagara's interests as a circuit board: physics at the core, with AI, mathematics, writing, design and fintech wired to it, and the work behind each.",
-  body: `
-<section class="pcb-hero">
-  <div class="wrap pcb-top">
-    <div class="eyebrow"><button class="label pcb-flip-btn" id="pcb-flip-btn" type="button" aria-pressed="false">Flip the board ↻</button><span class="pcb-top-go">${btn("Research and writing", "/interests/research/", { size: "sm", arrow: true })}</span></div>
-    ${heroTitle("*insert cool heading", "components", "kn-hero-md")}
+// Interests: the bull, then each interest with its text and the work wired to it (the board is in /legacy/kinetic/).
+const interestRow = (f) => `<div class="mc-field">
+  <h2 class="mc-field__name">${esc(f.name)}</h2>
+  <div class="mc-field__body">
+    <p>${esc(f.text)}</p>
+    ${f.related.length ? `<p class="mc-field__links">${f.related.map((r) => mc.link(r.title, r.href)).join("")}</p>` : ""}
   </div>
-  <div class="pcb-stage" id="pcb-stage" role="group" aria-label="A circuit board of interests. Pick a part to see the work wired to it."></div>
-  <div class="wrap"><div class="pcb-bar" id="pcb-bar" aria-live="polite"></div></div>
-</section>
-<noscript><div class="wrap"><p class="body-lg">The board needs JavaScript to draw. The research lives on <a class="kn-link" href="/interests/research/">its own page</a>.</p></div></noscript>
-<script type="application/json" id="pcb-data">${JSON.stringify(board).replace(/</g, "\\u003c")}</script>`,
+</div>`;
+pages["/interests/"] = mc.page({
+  path: "/interests/", active: "/interests/", title: "Interests", ink: heroes.interests.ink,
+  description: "Nabhyaraj Sonagara's interests: physics at the core, with AI, mathematics, writing, design and fintech around it, and the work behind each.",
+  body: `
+${mc.hero({ title: "*insert cool heading", photo: heroes.interests, cell: 4.5 })}
+
+<section class="mc-band" aria-label="Interests"><div class="mc-wrap">
+  <div class="mc-fields">${[board.core, ...board.nodes].map(interestRow).join("")}</div>
+  <div class="mc-actions">${mc.btn("Research and writing", "/interests/research/", { variant: "primary", arrow: true })}</div>
+</div></section>
+
+${mcContact()}`,
 });
 
-const researchWork = ["tinygpt", "atlas-collision-predictor"].map((slug) => projects.find((p) => p.slug === slug));
 pages["/interests/research/"] = page({
   path: "/interests/research/", active: "/interests/", title: "Research and writing",
   description: "Research and writing by Nabhyaraj Sonagara: an independent paper on quantization-aware reasoning distillation, essays and weekly paper notes.",
