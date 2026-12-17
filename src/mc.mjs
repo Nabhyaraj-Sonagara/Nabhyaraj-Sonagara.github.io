@@ -39,15 +39,15 @@ export function link(label, href) {
 export const tag = (t, variant) => `<span class="mc-tag${variant ? " mc-tag--" + variant : ""}">${esc(t)}</span>`;
 
 // The hero: one photo printed as two misregistered halftone plates over a dot ground.
-// `behind` is one word set huge in Cormorant on the layer behind the photo.
+// `behind` is one word set huge in Cormorant on the layer behind the photo; with no `title` it is the page's heading.
 export function hero({ top = [], title, photo, line, copy, actions = "", cell, ground = "radial", behind = "" }) {
   const [left = "", right = ""] = top;
   return `<section class="mc-hero${behind ? " mc-hero--behind" : ""}" data-ink="${photo.ink || "auto"}" data-ground="${ground}"${cell ? ` data-cell="${cell}"` : ""} aria-labelledby="hero-title">
   ${left || right ? `<div class="mc-hero__top"><span class="eyebrow">${esc(left)}</span><span class="eyebrow mc-muted">${esc(right)}</span></div>` : ""}
-  <h1 class="display-xl mc-hero__head" id="hero-title">${esc(title)}</h1>
+  ${title ? `<h1 class="display-xl mc-hero__head" id="hero-title">${esc(title)}</h1>` : ""}
   <div class="mc-hero__stage">
     <canvas class="mc-hero__ground" aria-hidden="true"></canvas>
-    ${behind ? `<span class="mc-hero__behind" aria-hidden="true">${esc(behind)}</span><span class="mc-hero__knock" aria-hidden="true" style="--knock:url(${photo.src})"></span>` : ""}
+    ${behind ? (title ? `<span class="mc-hero__behind" aria-hidden="true">${esc(behind)}</span>` : `<h1 class="mc-hero__behind" id="hero-title">${esc(behind)}</h1>`) + `<span class="mc-hero__knock" aria-hidden="true" style="--knock:url(${photo.src})"></span>` : ""}
     <canvas class="mc-hero__photo" role="img" aria-label="${esc(photo.alt)}"></canvas>
     <img data-hero src="${photo.src}" alt="${esc(photo.alt)}">
   </div>

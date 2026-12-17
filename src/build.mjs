@@ -235,7 +235,7 @@ pages["/work/"] = mc.page({
   path: "/work/", active: "/work/", title: "Work", ink: heroes.work.ink,
   description: `${projects.length} projects by ${site.name}: small models from scratch, particle physics tools, agents, apps and plugins.`,
   body: `
-${mc.hero({ title: "Things I have built.", photo: heroes.work, cell: 4.5, behind: "Work",
+${mc.hero({ photo: heroes.work, cell: 4.5, behind: "Work",
   copy: "From a language model with no framework under it to a particle detector you can fly around. Open any of them for the full write-up." })}
 
 <section class="mc-band" aria-label="Projects"><div class="mc-wrap">
