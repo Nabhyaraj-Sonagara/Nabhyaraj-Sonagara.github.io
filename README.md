@@ -41,6 +41,16 @@ node tools/editor/apply-edits.mjs <edits.json>
 
 The first command rebuilds the site, the second rebuilds the editor page from it, and the third applies a saved `edits.json` to the source (`applied.json` remembers what was already applied). Text the script can't place on its own, such as lines put together from several pieces, is listed for a hand edit.
 
+## Legacy designs
+
+`/legacy/` keeps a working, frozen copy of every earlier design of the site: `legacy/original/` (October 2026) and `legacy/kinetic/` (November to December 2026). Each page is marked noindex. To freeze a design before replacing it:
+
+```bash
+node tools/legacy/freeze.mjs <last commit of that design> <name>
+```
+
+The script copies the served files from that commit into `legacy/<name>/` and points every link at the frozen copy. Links to `/Iris/` and `/Basalt/` stay pointed at the live sites.
+
 ## Files
 
 - `assets/kinetic.css`: Kinetic tokens (dark and light), components, page styles and motion.
