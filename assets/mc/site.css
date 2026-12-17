@@ -27,10 +27,10 @@ h1, h2, h3, p { margin: 0; }
 .mc-cover { position: relative; height: calc(100svh - var(--nav-h, 50px)); min-height: 520px; overflow: hidden; background: var(--paper); }
 .mc-cover__print { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .mc-cover__text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-8) var(--space-7) var(--space-8); pointer-events: none; }
-/* Cover lines as on a 1980s magazine cover: paper-coloured type with a hard ink shadow. */
-.mc-cover__head, .mc-cover__line { color: var(--paper); text-shadow: 4px 4px 0 var(--ink); }
+/* Cover lines: paper-coloured type straight on the print. */
+.mc-cover__head, .mc-cover__line { color: var(--paper); }
 .mc-cover__head { max-width: 9ch; }
-.mc-cover__line { max-width: 11ch; align-self: flex-end; text-align: right; text-shadow: 3px 3px 0 var(--ink); }
+.mc-cover__line { max-width: 11ch; align-self: flex-end; text-align: right; }
 @media (max-width: 720px) { .mc-cover { min-height: 440px; } .mc-cover__text { padding: var(--space-7) var(--space-4); } }
 
 /* Bands: one idea each, on paper. */
