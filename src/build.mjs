@@ -245,38 +245,19 @@ ${mc.hero({ photo: heroes.work, cell: 4.5, behind: "Work",
 ${mcContact()}`,
 });
 
-projects.forEach((p, idx) => {
-  const prev = projects[(idx - 1 + projects.length) % projects.length];
-  const next = projects[(idx + 1) % projects.length];
-  const highlight = p.title.split(" ")[0];
-  pages[`/work/${p.slug}/`] = page({
-    path: `/work/${p.slug}/`, active: "/work/", title: p.title, description: p.summary,
+projects.forEach((p) => {
+  const photo = heroes[p.slug];
+  pages[`/work/${p.slug}/`] = mc.page({
+    path: `/work/${p.slug}/`, active: "/work/", title: p.title, description: p.summary, ink: photo.poster,
     body: `
-<section class="section p-hero"><div class="wrap">
-  <div class="eyebrow">${textLink("← All work", "/work/", false)}</div>
-  <div class="kn-card-media p-media kn-tone-${p.tone}" data-visual style="view-transition-name:v-${p.slug}">${visual(p.visual, p.slug + "-hero")}</div>
-  <div class="p-head">
-    <div>
-      <div class="kn-card-meta" style="margin-bottom:var(--space-2)"><span class="kn-card-year">${esc(p.date)}</span>${p.badge ? tag(p.badge, "signal") : ""}${p.tags.map((t) => tag(t)).join("")}</div>
-      ${heroTitle(p.title, highlight, "kn-hero-md")}
-      <p class="body-lg kn-reveal" style="--d:400ms">${esc(p.summary)}</p>
-    </div>
-    <div class="sheet kn-reveal" style="--d:550ms">
-      <dl>${p.sheet.map(([k, v, c]) => `<dt>${esc(k)}</dt><dd${c ? ` class="${c}"` : ""}>${esc(v)}</dd>`).join("")}</dl>
-      ${p.links.length ? `<div class="row-actions">${p.links.map((l, i) => btn(esc(l.label), l.href, { variant: i ? "ghost" : "primary", size: "sm", arrow: true })).join("")}</div>` : ""}
-    </div>
-  </div>
+${mc.poster(p, photo)}
+
+<section class="mc-band" aria-label="The write-up"><div class="mc-wrap">
+  ${p.links.length ? `<div class="mc-actions">${p.links.map((l, i) => mc.btn(l.label, l.href, { variant: i ? "default" : "primary", arrow: true })).join("")}</div>` : ""}
+  <div class="mc-notes">${p.notes.map(([, t]) => `<p>${esc(t)}</p>`).join("")}</div>
 </div></section>
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="heading">The write-up</h2></div>
-  <div class="notes">${p.notes.map(([h, t], i) => `<div class="note kn-reveal" style="--d:${i * 90}ms"><h2>${esc(h)}</h2><p>${esc(t)}</p></div>`).join("")}</div>
-</div></section>
-<section class="section"><div class="wrap">
-  <nav class="pager" aria-label="More projects">
-    <a href="/work/${prev.slug}/"><span class="label muted">← Previous</span><span class="heading">${esc(prev.title)}</span></a>
-    <a href="/work/${next.slug}/"><span class="label muted">Next →</span><span class="heading">${esc(next.title)}</span></a>
-  </nav>
-</div></section>`,
+
+${mcContact()}`,
   });
 });
 

@@ -101,3 +101,29 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
 .mc-hero__knock { position: absolute; inset: 6% 12%; background: var(--paper-white); -webkit-mask: var(--knock) center / contain no-repeat; mask: var(--knock) center / contain no-repeat; }
 .mc-hero--behind .mc-hero__stage { height: clamp(300px, 52vw, 600px); }
 .mc-hero--behind .mc-hero__photo, .mc-hero--behind .mc-hero__knock { inset: auto; left: 18%; top: 34%; width: 64%; height: 66%; }
+
+/* Project poster: the first screen in the project's colour, after the ANALOG covers. */
+.mc-poster { position: relative; height: calc(100svh - var(--nav-h, 50px)); min-height: 640px; overflow: hidden; background: var(--poster); color: var(--ink); }
+.mc-poster--dark { color: var(--paper); }
+.mc-poster__print { position: absolute; left: 30%; top: 5%; width: 66%; height: 68%; display: block; }
+.mc-poster__head { position: absolute; left: var(--space-7); top: var(--space-7); max-width: 7.5ch; font: 700 clamp(56px, 9vw, 132px)/0.92 var(--font-sans); letter-spacing: -0.045em; }
+.mc-poster__line { position: absolute; left: var(--space-7); bottom: var(--space-7); max-width: 32ch; font: 600 clamp(20px, 1.9vw, 27px)/1.2 var(--font-serif); }
+.mc-poster__facts { position: absolute; right: var(--space-7); bottom: var(--space-7); margin: 0; display: grid; gap: var(--space-1); font: 400 13px/1.35 var(--font-sans); text-align: right; }
+.mc-poster__facts div { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.mc-poster__facts dt { font-weight: 700; }
+.mc-poster__facts dd { margin: 0; }
+@media (max-width: 860px) {
+  .mc-poster { height: auto; min-height: 0; display: grid; gap: var(--space-5); padding: var(--space-7) var(--space-4); }
+  .mc-poster__print, .mc-poster__head, .mc-poster__line, .mc-poster__facts { position: static; }
+  .mc-poster__print { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+  .mc-poster__head { max-width: none; font-size: clamp(48px, 13vw, 80px); order: -1; }
+  .mc-poster__facts { text-align: left; }
+  .mc-poster__facts div { justify-content: flex-start; }
+}
+
+.mc-poster--wide .mc-poster__print { left: 26%; width: 70%; top: 30%; height: 46%; }
+@media (max-width: 860px) { .mc-poster--wide .mc-poster__print { width: 100%; height: auto; aspect-ratio: 2 / 1; } }
+
+/* The write-up: plain paragraphs, no headings. */
+.mc-notes { display: grid; gap: var(--space-5); max-width: 40em; }
+.mc-notes p { font-size: 18px; line-height: 1.6; }

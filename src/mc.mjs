@@ -167,3 +167,32 @@ ${foot()}
 </html>
 `;
 }
+
+/* ---------- project poster ---------- */
+
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const toHex = (c) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+// Relative luminance (WCAG), to choose ink or paper type on the poster colour.
+const lum = (hex) => {
+  const [r, g, b] = rgb(hex).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+// A project's first screen, after the ANALOG covers: the whole top in the project's colour, its
+// picture printed as a duotone of a darker shade of that colour and black, the title large in
+// the top left, the summary in Cormorant at the foot, and the facts in the bottom-right corner.
+export function poster(p, photo) {
+  const bg = photo.poster;
+  const dark = lum(bg) < 0.18;
+  // The colour plate is the poster colour pushed toward black; further on a dark poster, so it still shows.
+  const mix = dark ? 0.25 : 0.5;
+  const shade = toHex(rgb(bg).map((v, i) => v * mix + rgb("#161514")[i] * (1 - mix)));
+  // A wide picture sits lower, under the title.
+  const [w, h] = webpSize(photo.src);
+  return `<section class="mc-poster${dark ? " mc-poster--dark" : ""}${w / h > 1.6 ? " mc-poster--wide" : ""}" style="--poster:${bg}" aria-labelledby="hero-title">
+  <canvas class="mc-poster__print" data-poster="${photo.src}" data-shade="${shade}"${photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo.alt)}"></canvas>
+  <h1 class="mc-poster__head" id="hero-title">${esc(p.title)}</h1>
+  <p class="mc-poster__line">${esc(p.summary)}</p>
+  <dl class="mc-poster__facts">${p.sheet.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+</section>`;
+}

@@ -27,19 +27,21 @@ export const nav = [
 // Hero photos for the Mission Control pages, printed in halftone at run time.
 // `ink` is the page ink the design system picks from the photo (MissionControl.Halftone.pickInk);
 // it is set before the script runs so the page never flashes the default cyan.
+// `poster` is the background colour of the project's poster: the brand colour where the project has one
+// (Ostium, Basalt, Swarm of Hope, Iris); the others are proposals.
 // `alt` describes the photo for screen readers. `levels: false` turns off the auto levels for a flat
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
   work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
-  ostium: { src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
-  "atlas-collision-predictor": { src: "/assets/heroes/atlas-collision-predictor.webp", ink: "#0300fd", alt: "Collision events plotted as a cloud of red dots above a cloud of blue dots" },
-  tinygpt: { src: "/assets/heroes/tinygpt.webp", ink: "#00a0dc", alt: "A small neural network: columns of black nodes joined by fine coloured lines" },
-  "multi-agent-study-system": { src: "/assets/heroes/multi-agent-study-system.webp", ink: "#00a0dc", alt: "A glossy black sphere" },
-  basalt: { src: "/assets/heroes/basalt.webp", ink: "#00a0dc", alt: "Basalt's logo: a stone column in two drums" },
-  "swarm-of-hope": { src: "/assets/heroes/swarm-of-hope.webp", ink: "#0f62fe", levels: false, alt: "Swarm of Hope's logo: a carbon atom bonded to four others" },
-  "black-hole-simulator": { src: "/assets/heroes/black-hole-simulator.webp", ink: "#00a0dc", alt: "A black hole: a bright disk of gas bent over and under a black shadow" },
-  iris: { src: "/assets/heroes/iris.webp", ink: "#00a0dc", alt: "Iris's logo: three rainbow arcs over a dot" },
+  ostium: { poster: "#ff4f00", src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
+  "atlas-collision-predictor": { poster: "#00a0dc", src: "/assets/heroes/atlas-collision-predictor.webp", ink: "#0300fd", alt: "Collision events plotted as a cloud of red dots above a cloud of blue dots" },
+  tinygpt: { poster: "#e8508f", src: "/assets/heroes/tinygpt.webp", ink: "#00a0dc", alt: "A small neural network: columns of black nodes joined by fine coloured lines" },
+  "multi-agent-study-system": { poster: "#5aa66a", src: "/assets/heroes/multi-agent-study-system.webp", ink: "#00a0dc", alt: "A glossy black sphere" },
+  basalt: { poster: "#e8a317", src: "/assets/heroes/basalt.webp", ink: "#00a0dc", alt: "Basalt's logo: a stone column in two drums" },
+  "swarm-of-hope": { poster: "#0f62fe", src: "/assets/heroes/swarm-of-hope.webp", ink: "#0f62fe", levels: false, alt: "Swarm of Hope's logo: a carbon atom bonded to four others" },
+  "black-hole-simulator": { poster: "#f2a07b", src: "/assets/heroes/black-hole-simulator.webp", ink: "#00a0dc", alt: "A black hole: a bright disk of gas bent over and under a black shadow" },
+  iris: { poster: "#5a3fd6", src: "/assets/heroes/iris.webp", ink: "#00a0dc", alt: "Iris's logo: three rainbow arcs over a dot" },
 };
 
 export const marquee = [
