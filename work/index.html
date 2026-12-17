@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="paper" style="--page-ink:#398cc6">
+<html lang="en" data-theme="paper" style="--page-ink:#2b9687">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -24,7 +24,7 @@
 <link rel="preload" href="/assets/mc/fonts/Cormorant-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/mc/tokens.css?v=a7427d888b">
 <link rel="stylesheet" href="/assets/mc/bundle.css?v=a0cbd2acde">
-<link rel="stylesheet" href="/assets/mc/site.css?v=1c3725b3a0">
+<link rel="stylesheet" href="/assets/mc/site.css?v=4b3dbc99e4">
 </head>
 <body class="mc-page">
 <a class="mc-btn mc-btn--ink mc-skip" href="#main">Skip to content</a>
@@ -34,63 +34,65 @@
 </nav>
 <main id="main">
 
-<section class="mc-cover" aria-labelledby="hero-title">
-  <canvas class="mc-cover__print" data-print="/assets/heroes/home.webp" data-focus="50% 50%" data-cell="4.5" role="img" aria-label="STAND-IN"></canvas>
-  <div class="mc-cover__text">
-    <h1 class="display-xl mc-cover__head" id="hero-title">Things I have built.</h1>
-    
+<section class="mc-hero mc-hero--behind" data-ink="#2b9687" data-ground="radial" data-cell="4.5" aria-labelledby="hero-title">
+  
+  <h1 class="display-xl mc-hero__head" id="hero-title">Things I have built.</h1>
+  <div class="mc-hero__stage">
+    <canvas class="mc-hero__ground" aria-hidden="true"></canvas>
+    <span class="mc-hero__behind" aria-hidden="true">Work</span><span class="mc-hero__knock" aria-hidden="true" style="--knock:url(/assets/heroes/raspberry-pi.webp)"></span>
+    <canvas class="mc-hero__photo" role="img" aria-label="A Raspberry Pi circuit board, printed in green and black halftone dots"></canvas>
+    <img data-hero src="/assets/heroes/raspberry-pi.webp" alt="A Raspberry Pi circuit board, printed in green and black halftone dots">
   </div>
+  
+  <p class="mc-hero__copy">From a language model with no framework under it to a particle detector you can fly around. Open any of them for the full write-up.</p>
+  
 </section>
-
-<section class="mc-band mc-intro" aria-label="Introduction"><div class="mc-wrap">
-  <p class="body-l">From a language model with no framework under it to a particle detector you can fly around. Open any of them for the full write-up.</p>
-</div></section>
 
 <section class="mc-band" aria-label="Projects"><div class="mc-wrap">
   <div class="mc-spread"><a class="mc-spread__item mc-spread__item--left" href="/work/ostium/">
-  <span class="mc-spread__art" style="aspect-ratio:1616 / 2014"><canvas data-photo="/assets/heroes/ostium.webp" data-levels="off" role="img" aria-label="Ostium's logo: a doorway with an orange dot"></canvas></span>
+  <span class="mc-spread__art" style="aspect-ratio:1616 / 2014;"><canvas data-photo="/assets/heroes/ostium.webp" data-levels="off" role="img" aria-label="Ostium's logo: a doorway with an orange dot"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">Ostium</h2>
     <span class="mc-spread__meta">Ostium makes small businesses usable by AI agents. Agents can book, shop and send enquiries for a customer, and a free scan grades any business site on how ready it is for them.</span>
   </span>
 </a><a class="mc-spread__item mc-spread__item--right" href="/work/atlas-collision-predictor/">
-  <span class="mc-spread__art" style="aspect-ratio:485 / 408"><canvas data-photo="/assets/heroes/atlas-collision-predictor.webp" role="img" aria-label="Collision events plotted as a cloud of red dots above a cloud of blue dots"></canvas></span>
+  <span class="mc-spread__art" style="aspect-ratio:485 / 408;"><canvas data-photo="/assets/heroes/atlas-collision-predictor.webp" role="img" aria-label="Collision events plotted as a cloud of red dots above a cloud of blue dots"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">ATLAS collision predictor</h2>
     <span class="mc-spread__meta">A 3D viewer for proton–proton collisions in the style of CERN's ATLAS detector, with a C++ engine that scores each event as signal or background. Trained on real ATLAS Open Data.</span>
   </span>
 </a><a class="mc-spread__item mc-spread__item--left" href="/work/tinygpt/">
-  <span class="mc-spread__art" style="aspect-ratio:523 / 587"><canvas data-photo="/assets/heroes/tinygpt.webp" role="img" aria-label="A small neural network: columns of black nodes joined by fine coloured lines"></canvas></span>
+  <span class="mc-spread__art" style="aspect-ratio:523 / 587;"><canvas data-photo="/assets/heroes/tinygpt.webp" role="img" aria-label="A small neural network: columns of black nodes joined by fine coloured lines"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">TinyGPT</h2>
     <span class="mc-spread__meta">A language model of about 30 million parameters, written from scratch in Python and NumPy. Attention, optimiser and tokeniser are all hand-written. It is small enough to run on a Raspberry Pi, and microcontrollers are the next target.</span>
   </span>
 </a><a class="mc-spread__item mc-spread__item--right" href="/work/multi-agent-study-system/">
-  <span class="mc-spread__art" style="aspect-ratio:395 / 395"><canvas data-photo="/assets/heroes/multi-agent-study-system.webp" role="img" aria-label="A glossy black sphere"></canvas></span>
+  <span class="mc-spread__art" style="aspect-ratio:395 / 395;"><canvas data-photo="/assets/heroes/multi-agent-study-system.webp" role="img" aria-label="A glossy black sphere"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">Multi-agent study system</h2>
     <span class="mc-spread__meta">Four agents that share one job: capture notes by voice, quiz me on them, find the topics I have not covered, and turn a lecture into a study guide. Built in one sitting for a Multi-App AI Agent Hackathon, where it got an honorable mention.</span>
   </span>
 </a><a class="mc-spread__item mc-spread__item--left" href="/work/basalt/">
-  <span class="mc-spread__art" style="aspect-ratio:1000 / 1250"><canvas data-photo="/assets/heroes/basalt.webp" role="img" aria-label="Basalt's logo: a stone column in two drums"></canvas></span>
+  <span class="mc-spread__art" style="aspect-ratio:1000 / 1250;"><canvas data-photo="/assets/heroes/basalt.webp" role="img" aria-label="Basalt's logo: a stone column in two drums"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">Basalt</h2>
     <span class="mc-spread__meta">A local-first Markdown notes app built so AI can work in your notes with you. Your notes stay plain files in a folder you choose, and any model or agent you pick can search, link and write in them.</span>
   </span>
 </a><a class="mc-spread__item mc-spread__item--right" href="/work/swarm-of-hope/">
-  <span class="mc-spread__art" style="aspect-ratio:1514 / 1424"><canvas data-photo="/assets/heroes/swarm-of-hope.webp" data-levels="off" role="img" aria-label="Swarm of Hope's logo: a carbon atom bonded to four others"></canvas></span>
+  <span class="mc-spread__art" style="aspect-ratio:1514 / 1424;"><canvas data-photo="/assets/heroes/swarm-of-hope.webp" data-levels="off" role="img" aria-label="Swarm of Hope's logo: a carbon atom bonded to four others"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">Swarm of Hope</h2>
     <span class="mc-spread__meta">One language model, run across many small devices on your own network. Each device holds some of the model's layers and passes every token on, like a relay. No cloud service is used.</span>
   </span>
-</a><a class="mc-spread__item mc-spread__item--left" href="/work/iris/">
-  <span class="mc-spread__art" style="aspect-ratio:1476 / 826"><canvas data-photo="/assets/heroes/iris.webp" role="img" aria-label="Iris's logo: three rainbow arcs over a dot"></canvas></span>
+</a><a class="mc-spread__item mc-spread__item--left mc-spread__item--wide" href="/work/iris/">
+  <span class="mc-spread__art" style="aspect-ratio:1476 / 826; max-width:535px"><canvas data-photo="/assets/heroes/iris.webp" role="img" aria-label="Iris's logo: three rainbow arcs over a dot"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">Iris</h2>
     <span class="mc-spread__meta">An end-to-end encrypted messenger for Macs on the same network. No phone numbers, no accounts, no cloud: Macs find each other over Bonjour and talk directly. It started in July as LanLink, and grew into Iris.</span>
   </span>
-</a><a class="mc-spread__item mc-spread__item--right" href="/work/black-hole-simulator/">
-  <span class="mc-spread__art" style="aspect-ratio:4 / 3"><canvas data-photo="" role="img" aria-label="Black hole simulator"></canvas></span>
+</a><a class="mc-spread__item mc-spread__item--right mc-spread__item--wide" href="/work/black-hole-simulator/">
+  <span class="mc-spread__art" style="aspect-ratio:1320 / 580; max-width:603px"><canvas data-photo="/assets/heroes/black-hole-simulator.webp" role="img" aria-label="A black hole: a bright disk of gas bent over and under a black shadow"></canvas></span>
   <span class="mc-spread__text">
     <h2 class="mc-spread__title">Black hole simulator</h2>
     <span class="mc-spread__meta">A black hole simulation in C++ and OpenGL: gravitational lensing in 2D, then light traced along curved paths on the CPU and in a GPU compute shader. My working copy of kavan010's open-source project.</span>

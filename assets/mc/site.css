@@ -63,6 +63,8 @@ h1, h2, h3, p { margin: 0; }
 .mc-spread__item--left .mc-spread__text { grid-column: 7 / span 4; align-self: center; }
 .mc-spread__item--right .mc-spread__art { grid-column: 8 / span 4; grid-row: 1; justify-self: end; }
 .mc-spread__item--right .mc-spread__text { grid-column: 3 / span 4; grid-row: 1; align-self: center; }
+.mc-spread__item--wide.mc-spread__item--left .mc-spread__art { grid-column: 1 / span 6; }
+.mc-spread__item--wide.mc-spread__item--right .mc-spread__art { grid-column: 7 / span 6; }
 .mc-spread__item:hover .mc-spread__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .mc-spread__item:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-offset: 6px; }
 @media (max-width: 720px) {
@@ -92,3 +94,10 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
 .mc-folio { margin-top: var(--space-5); border-bottom: 0; padding-bottom: 0; }
 
 .mc-toast { position: fixed; left: 50%; bottom: var(--space-6); transform: translateX(-50%); background: var(--ink); color: var(--paper); font: 700 14px/1.2 var(--font-sans); padding: var(--space-3) var(--space-5); border-radius: var(--radius-0); z-index: 20; }
+
+/* A word set huge in Cormorant behind the hero photo (the Work page). */
+.mc-hero__behind { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; font: 600 clamp(150px, 34vw, 440px)/0.8 var(--font-serif); letter-spacing: -0.02em; color: var(--ink); pointer-events: none; user-select: none; }
+/* Knockout: the photo's silhouette in the hero's paper, so the word never shows between its dots. */
+.mc-hero__knock { position: absolute; inset: 6% 12%; background: var(--paper-white); -webkit-mask: var(--knock) center / contain no-repeat; mask: var(--knock) center / contain no-repeat; }
+.mc-hero--behind .mc-hero__stage { height: clamp(300px, 52vw, 600px); }
+.mc-hero--behind .mc-hero__photo, .mc-hero--behind .mc-hero__knock { inset: auto; left: 18%; top: 34%; width: 64%; height: 66%; }

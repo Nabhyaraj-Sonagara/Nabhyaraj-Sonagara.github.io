@@ -30,7 +30,7 @@ export const nav = [
 // `alt` describes the photo for screen readers. `levels: false` turns off the auto levels for a flat
 // two-colour image (a logo), where they would turn its colour into white.
 export const heroes = {
-  work: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "STAND-IN" }, // STAND-IN until the Work photo arrives
+  work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
   ostium: { src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
   "atlas-collision-predictor": { src: "/assets/heroes/atlas-collision-predictor.webp", ink: "#0300fd", alt: "Collision events plotted as a cloud of red dots above a cloud of blue dots" },
@@ -38,6 +38,7 @@ export const heroes = {
   "multi-agent-study-system": { src: "/assets/heroes/multi-agent-study-system.webp", ink: "#00a0dc", alt: "A glossy black sphere" },
   basalt: { src: "/assets/heroes/basalt.webp", ink: "#00a0dc", alt: "Basalt's logo: a stone column in two drums" },
   "swarm-of-hope": { src: "/assets/heroes/swarm-of-hope.webp", ink: "#0f62fe", levels: false, alt: "Swarm of Hope's logo: a carbon atom bonded to four others" },
+  "black-hole-simulator": { src: "/assets/heroes/black-hole-simulator.webp", ink: "#00a0dc", alt: "A black hole: a bright disk of gas bent over and under a black shadow" },
   iris: { src: "/assets/heroes/iris.webp", ink: "#00a0dc", alt: "Iris's logo: three rainbow arcs over a dot" },
 };
 

@@ -39,13 +39,15 @@ export function link(label, href) {
 export const tag = (t, variant) => `<span class="mc-tag${variant ? " mc-tag--" + variant : ""}">${esc(t)}</span>`;
 
 // The hero: one photo printed as two misregistered halftone plates over a dot ground.
-export function hero({ top = [], title, photo, line, copy, actions = "", cell, ground = "radial" }) {
+// `behind` is one word set huge in Cormorant on the layer behind the photo.
+export function hero({ top = [], title, photo, line, copy, actions = "", cell, ground = "radial", behind = "" }) {
   const [left = "", right = ""] = top;
-  return `<section class="mc-hero" data-ink="${photo.ink || "auto"}" data-ground="${ground}"${cell ? ` data-cell="${cell}"` : ""} aria-labelledby="hero-title">
+  return `<section class="mc-hero${behind ? " mc-hero--behind" : ""}" data-ink="${photo.ink || "auto"}" data-ground="${ground}"${cell ? ` data-cell="${cell}"` : ""} aria-labelledby="hero-title">
   ${left || right ? `<div class="mc-hero__top"><span class="eyebrow">${esc(left)}</span><span class="eyebrow mc-muted">${esc(right)}</span></div>` : ""}
   <h1 class="display-xl mc-hero__head" id="hero-title">${esc(title)}</h1>
   <div class="mc-hero__stage">
     <canvas class="mc-hero__ground" aria-hidden="true"></canvas>
+    ${behind ? `<span class="mc-hero__behind" aria-hidden="true">${esc(behind)}</span><span class="mc-hero__knock" aria-hidden="true" style="--knock:url(${photo.src})"></span>` : ""}
     <canvas class="mc-hero__photo" role="img" aria-label="${esc(photo.alt)}"></canvas>
     <img data-hero src="${photo.src}" alt="${esc(photo.alt)}">
   </div>
@@ -84,8 +86,10 @@ export function spread(list, headingLevel = "h3") {
   return `<div class="mc-spread">${list.map((p, i) => {
     const photo = heroes[p.slug];
     const [w, h] = photo ? webpSize(photo.src) : [4, 3];
-    return `<a class="mc-spread__item mc-spread__item--${i % 2 ? "right" : "left"}" href="/work/${p.slug}/">
-  <span class="mc-spread__art" style="aspect-ratio:${w} / ${h}"><canvas data-photo="${photo ? photo.src : ""}"${photo && photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo ? photo.alt : p.title)}"></canvas></span>
+    // A wide picture gets more width, so it keeps about the same area as a square one.
+    const wide = w / h > 1.5 ? ` max-width:${Math.round(400 * Math.sqrt(w / h))}px` : "";
+    return `<a class="mc-spread__item mc-spread__item--${i % 2 ? "right" : "left"}${wide ? " mc-spread__item--wide" : ""}" href="/work/${p.slug}/">
+  <span class="mc-spread__art" style="aspect-ratio:${w} / ${h};${wide}"><canvas data-photo="${photo ? photo.src : ""}"${photo && photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo ? photo.alt : p.title)}"></canvas></span>
   <span class="mc-spread__text">
     <${headingLevel} class="mc-spread__title">${esc(p.title)}</${headingLevel}>
     <span class="mc-spread__meta">${esc(p.summary)}</span>
