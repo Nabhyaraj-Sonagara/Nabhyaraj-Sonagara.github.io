@@ -89,7 +89,7 @@
   [].forEach.call(doc.querySelectorAll("canvas[data-poster]"), function (canvas) {
     var img = new Image(), t = 0;
     function draw() {
-      MC.Halftone.render(canvas, img, { cell: 5, misregister: 2, ink: canvas.getAttribute("data-shade"), levels: canvas.getAttribute("data-levels") !== "off" });
+      MC.Halftone.render(canvas, img, { cell: 5, misregister: 2, ink: canvas.getAttribute("data-shade"), key: canvas.getAttribute("data-key") || undefined, levels: canvas.getAttribute("data-levels") !== "off" });
     }
     img.onload = draw; img.src = canvas.getAttribute("data-poster");
     if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); }).observe(canvas);
