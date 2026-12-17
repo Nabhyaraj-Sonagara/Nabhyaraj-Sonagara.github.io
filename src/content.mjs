@@ -19,7 +19,6 @@ export const site = {
 export const nav = [
   { label: "Work", href: "/work/" },
   { label: "Interests", href: "/interests/" },
-  { label: "Timeline", href: "/timeline/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];
@@ -244,6 +243,7 @@ export const research = {
   headingFor: "Experimental physicist and AI researcher. Physics gives the questions. The models are how I get at them.",
 };
 
+// The Timeline page was taken off the site (it stays in /legacy/kinetic/); this text is kept but not built.
 export const timeline = [
   { when: "Dec 2026", title: "Started Swarm of Hope", text: "One language model run across many small devices on a local network, with no cloud.", kind: "Build", href: "/work/swarm-of-hope/" },
   { when: "Dec 2026", title: "Released Iris 2.0", text: "LanLink grew into Iris: groups, a shared Room, and an install anyone can run with one command.", kind: "Build", href: "/work/iris/" },

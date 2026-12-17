@@ -4,13 +4,12 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, nav, marquee, projects as allProjects, fields, research, timeline, about, heroes } from "./content.mjs";
+import { site, nav, marquee, projects as allProjects, fields, research, about, heroes } from "./content.mjs";
 import { visual } from "./visuals.mjs";
 import * as mc from "./mc.mjs";
 
-// Projects marked `dropped` are not built; links to them elsewhere are left as plain text.
+// Projects marked `dropped` are not built.
 const projects = allProjects.filter((p) => !p.dropped);
-const droppedHrefs = new Set(allProjects.filter((p) => p.dropped).map((p) => `/work/${p.slug}/`));
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Asset links carry a fingerprint of the file, so a deploy never meets a stale cached copy.
@@ -347,25 +346,6 @@ ${mc.hero({ photo: heroes.research, cell: 4.5, behind: "Scrawl" })}
 ${mcContact()}`,
 });
 
-pages["/timeline/"] = page({
-  path: "/timeline/", active: "/timeline/", title: "Timeline",
-  description: "What Nabhyaraj Sonagara has been building, researching and writing, most recent first.",
-  body: `
-<section class="hero"><div class="wrap">
-  ${heroTitle("The story so far.", "story")}
-</div></section>
-<section class="section" style="padding-top:0"><div class="wrap">
-  <div class="tl">
-    <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
-    <ol class="tl-list">${timeline.map((t, i) => {
-      const x = t.href && ext(t.href) ? ' target="_blank" rel="noreferrer"' : "";
-      return `<li class="tl-item kn-reveal" style="--d:${Math.min(i, 3) * 60}ms"><span class="label">${esc(t.when)} · ${esc(t.kind)}</span>${!t.href || droppedHrefs.has(t.href) ? `<span class="row-t">${esc(t.title)}</span>` : `<a class="row-t" href="${t.href}"${x}>${esc(t.title)}</a>`}<span class="row-d">${esc(t.text)}</span></li>`;
-    }).join("")}</ol>
-  </div>
-</div></section>
-${contactLine()}`,
-});
-
 pages["/about/"] = page({
   path: "/about/", active: "/about/", title: "About",
   description: "About Nabhyaraj Sonagara: a student of AI, physics and mathematics in Ahmedabad who learns by rebuilding things from scratch.",
@@ -440,6 +420,15 @@ writeFileSync(join(ROOT, "research", "index.html"), `<!doctype html>
 <link rel="canonical" href="${site.url}/interests/research/"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=/interests/research/"></head>
 <body><p>Research now lives under <a href="/interests/research/">Interests</a>.</p></body></html>
+`);
+
+// The Timeline page was taken off the site; its old address goes to Home.
+mkdirSync(join(ROOT, "timeline"), { recursive: true });
+writeFileSync(join(ROOT, "timeline", "index.html"), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>${site.name}</title>
+<link rel="canonical" href="${site.url}/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/"></head>
+<body><p>The timeline has been taken down. <a href="/">Go to the home page</a>.</p></body></html>
 `);
 
 // The paper page was taken off the site; its old address goes to Research.
