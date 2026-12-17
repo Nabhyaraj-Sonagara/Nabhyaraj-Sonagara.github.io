@@ -270,7 +270,7 @@ const sceneLabel = {
   physics: "Two protons fly in from either side, collide in the middle and spray curved particle tracks.",
   ai: "A small neural network whose nodes and links light up layer by layer.",
   maths: "A turning circle whose point draws a sine curve across graph paper.",
-  writing: "A sentence typed out letter by letter on ruled paper.",
+  writing: "A quote typed out letter by letter on ruled paper: It can readily be seen that a man who drives while drunk is an idiot, but a man that flies a spaceship after drinking is a hero. Probably Ford Prefect.",
   design: "Scattered squares, circles and triangles turn and snap onto a layout grid.",
   fintech: "A price line climbs from left to right with a pair of bull's horns at its tip.",
 };

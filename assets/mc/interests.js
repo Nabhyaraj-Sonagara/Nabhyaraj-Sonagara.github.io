@@ -124,14 +124,15 @@
 
     /* A line of the Writing text types out on ruled paper, with a block cursor. */
     writing: {
-      text: "Where things get written down so they last.",
+      text: "It can readily be seen that a man who drives while drunk is an idiot, but a man that flies a spaceship after drinking is a hero.",
+      by: "\u2014 probably Ford Prefect",
       obj: function () { return 0; },
       field: function (u, v, p, A) {
         var ruled = Math.pow(Math.abs(Math.cos((v + 0.04) * Math.PI * 3)), 40) * 0.3;
         var margin = Math.abs(u + A * 0.78) < 0.012 ? 0.45 : 0;
         return clamp(0.03 + ruled + margin, 0, 1);
       },
-      label: "A sentence typed out letter by letter on ruled paper."
+      label: "A quote typed out letter by letter on ruled paper: It can readily be seen that a man who drives while drunk is an idiot, but a man that flies a spaceship after drinking is a hero. Probably Ford Prefect."
     },
 
     /* Scattered shapes turn and snap onto a layout grid, which appears as they land. */
@@ -270,28 +271,47 @@
 
     /* Writing types its line out in the same characters, a few at a time, with a block cursor. */
     if (def.text) {
-      var n = Math.round(clamp(p * 1.15, 0, 1) * def.text.length), big = Math.max(2, Math.floor(cols / 26));
-      var tf = fs * big;
-      ctx.font = "700 " + tf + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-      ctx.textAlign = "left";
-      var tw = ctx.measureText("M").width, perLine = Math.max(8, Math.floor((bw * 0.86) / tw));
-      var lines = [], all = def.text.split(" "), line = "";
-      for (var w = 0; w < all.length; w++) { /* wrap the full text, then show only what is typed */
-        var next = line ? line + " " + all[w] : all[w];
-        if (next.length > perLine && line) { lines.push(line); line = all[w]; } else line = next;
-      }
-      lines.push(line);
-      var lh = tf * 1.3, top = by + bh / 2 - (lines.length * lh) / 2 + lh / 2, left = bx + bw * 0.07, left2 = n;
-      for (var L = 0; L < lines.length; L++) {
-        var shown = lines[L].slice(0, Math.max(0, left2));
-        left2 -= lines[L].length + 1;
-        ctx.clearRect(left, top + L * lh - lh / 2, tw * (shown.length + 1), lh);
-        ctx.fillText(shown, left, top + L * lh);
-        if (left2 < 0 || L === lines.length - 1) { /* the cursor sits after the last typed character */
-          ctx.fillRect(left + tw * shown.length + tw * 0.1, top + L * lh - tf * 0.5, tw * 0.8, tf);
-          break;
+      /* Writing types a quote out, then who probably said it, with a block cursor that follows the typing. */
+      var mono = "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", total = def.text.length + (def.by ? def.by.length : 0);
+      var n = Math.round(clamp(p * 1.15, 0, 1) * total), tf, tw, lines, lh, big;
+      function wrap(text, per) {
+        var out = [], all = text.split(" "), line = "";
+        for (var w = 0; w < all.length; w++) { /* wrap the full text, then show only what is typed */
+          var next = line ? line + " " + all[w] : all[w];
+          if (next.length > per && line) { out.push(line); line = all[w]; } else line = next;
         }
+        out.push(line);
+        return out;
       }
+      for (big = Math.min(3.5, Math.max(1, (bw * 0.86) / (16 * cw))); ; big -= 0.125) { /* the largest size whose wrapped quote fits the open area */
+        tf = fs * Math.max(1, big);
+        ctx.font = "700 " + tf + mono;
+        tw = ctx.measureText("M").width;
+        lines = wrap(def.text, Math.max(8, Math.floor((bw * 0.86) / tw)));
+        lh = tf * 1.3;
+        if (big <= 1 || (lines.length + 1.6) * lh <= bh * 0.8) break;
+      }
+      var bf = Math.max(fs, tf * 0.6), blockH = lines.length * lh + (def.by ? bf * 2.2 : 0);
+      var top = by + bh / 2 - blockH / 2 + lh / 2, left = bx + bw * 0.07, left2 = n, cur = null;
+      ctx.textAlign = "left";
+      for (var L = 0; L < lines.length; L++) {
+        var shown = lines[L].slice(0, Math.max(0, left2)), y0 = top + L * lh;
+        left2 -= lines[L].length + 1;
+        ctx.clearRect(left, y0 - lh / 2, tw * (shown.length + 1), lh);
+        ctx.fillText(shown, left, y0);
+        cur = [left + tw * shown.length + tw * 0.1, y0 - tf * 0.5, tw * 0.8, tf];
+        if (left2 < 0) break;
+      }
+      left2 = n - def.text.length;
+      if (def.by && left2 > 0) {
+        ctx.font = "700 " + bf + mono;
+        var bw2 = ctx.measureText("M").width, bshown = def.by.slice(0, left2);
+        var bx2 = left + tw * 4, by2 = top + (lines.length - 1) * lh + lh / 2 + bf * 1.4;
+        ctx.clearRect(bx2, by2 - bf * 0.65, bw2 * (bshown.length + 1), bf * 1.3);
+        ctx.fillText(bshown, bx2, by2);
+        cur = [bx2 + bw2 * bshown.length + bw2 * 0.1, by2 - bf * 0.5, bw2 * 0.8, bf];
+      }
+      if (cur) ctx.fillRect(cur[0], cur[1], cur[2], cur[3]);
       ctx.textAlign = "center";
     }
   }
