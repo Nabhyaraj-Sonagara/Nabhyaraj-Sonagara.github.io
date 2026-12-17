@@ -12,7 +12,7 @@ export const site = {
   links: {
     github: "https://github.com/Nabhyaraj-Sonagara",
     linkedin: "https://www.linkedin.com/in/nabhyaraj-sonagara-9624b4419/",
-    substack: "https://substack.com/@nabhyaraj",
+    substack: "https://nabhyaraj.substack.com",
   },
 };
 
@@ -50,7 +50,7 @@ export const heroes = {
 
 export const marquee = [
   "30M parameters", "NumPy only", "4-bit inference", "Raspberry π", "chain-of-thought length",
-  "Agent referendum for the vibes", "ATLAS Open Data", "[insert cool ticker text]", "Python/C++", "experimental physics", "one article a week",
+  "Agent referendum for the vibes", "ATLAS Open Data", "[insert cool ticker text]", "Python/C++", "experimental physics",
 ];
 
 const gh = (repo) => ({ label: "Code on GitHub", href: `https://github.com/Nabhyaraj-Sonagara/${repo}`, external: true });
@@ -211,7 +211,7 @@ export const projects = [
 // The Interests board. Physics is the CPU; every other interest is a part wired to it.
 // `related` lists work by project slug, or as { title, href, kind } for anything else.
 const PAPER = { title: "The low-bit reasoning paper", href: "/quantization-aware-reasoning-distillation/", kind: "Paper" };
-const ESSAY = { title: "Is the world getting uglier?", href: "https://substack.com/@nabhyaraj", kind: "Essay" };
+const ESSAY = { title: "Is the world getting uglier?", href: "https://nabhyaraj.substack.com/p/is-the-world-getting-uglier", kind: "Essay" };
 export const fields = {
   core: {
     id: "physics", name: "Physics", part: "CPU", ref: "U1 · CPU",
@@ -226,8 +226,8 @@ export const fields = {
       text: "Math is physics unbound by reality (though reality is sometimes more bizarre and unintuitive). It is the foundation on which I developed my other interests (all of which require it).",
       related: ["tinygpt", "atlas-collision-predictor", PAPER] },
     { id: "writing", name: "Writing", short: "Writing", part: "SSD", ref: "M.2 · SSD1",
-      text: "Where things get written down so they last. A frank commentary on life, the universe and everything on Substack, and notes on one paper a week, turned into summaries I can cite later.",
-      related: [{ title: "Substack", href: "https://substack.com/@nabhyaraj", kind: "Writing" }, ESSAY, { title: "Weekly paper notes", href: "/interests/research/", kind: "Notes" }] },
+      text: "Where things get written down so they last. A frank commentary on life, the universe and everything on Substack.",
+      related: [{ title: "Substack", href: "https://nabhyaraj.substack.com", kind: "Writing" }, ESSAY] },
     { id: "design", name: "Design", short: "Design", part: "LCD", ref: "LCD1",
       text: "How everything looks when it reaches a person. I think about design, want to work at a design firm to make an impact, and built this site on a design system of my own.",
       related: [ESSAY, { title: "This site's code", href: "https://github.com/Nabhyaraj-Sonagara/Nabhyaraj-Sonagara.github.io", kind: "Code" }, "iris", "basalt"] },
@@ -241,8 +241,7 @@ export const research = {
   intro: "Quantization-aware reasoning distillation. I am writing an independent paper on a problem I keep running into: when a reasoning model is pushed to low bit-widths, it misjudges how long to think. Its chain of thought becomes miscalibrated — too short on the problems that need the steps, too long on the ones that do not.",
   rows: [
     { when: "In progress", title: "Quantization-aware reasoning distillation", text: "The working record of the paper: the question, why it is worth asking, and what is still open.", kind: "Paper", href: "/quantization-aware-reasoning-distillation/" },
-    { when: "Oct 2026", title: "Is the world getting uglier?", text: "An essay on design and aesthetics, written from Ahmedabad. On Substack.", kind: "Essay", href: "https://substack.com/@nabhyaraj" },
-    { when: "Weekly", title: "Paper notes", text: "Reading notes on one paper a week, turned into structured summaries I can cite later.", kind: "Notes", href: "/contact/" },
+    { when: "Oct 2026", title: "Is the world getting uglier?", text: "An essay on design and aesthetics, written from Ahmedabad. On Substack.", kind: "Essay", href: "https://nabhyaraj.substack.com/p/is-the-world-getting-uglier" },
   ],
   headingFor: "Experimental physicist and AI researcher. Physics gives the questions. The models are how I get at them.",
 };
@@ -253,7 +252,7 @@ export const timeline = [
   { when: "Nov 2026", title: "Started Basalt", text: "A local-first Markdown notes app that any AI agent can work in, for macOS, Windows and Linux.", kind: "Build", href: "/work/basalt/" },
   { when: "Oct 2026", title: "Shipped Fine Print Reader", text: "A Claude plugin that turns photos of a contract into a clean PDF and a list of risky clauses.", kind: "Build", href: "/work/fine-print-reader/" },
   { when: "Oct 2026", title: "Started Ostium", text: "Opening small businesses to AI agents, with a free scan that shows how far a site is from that today.", kind: "Build", href: "/work/ostium/" },
-  { when: "Oct 2026", title: "Writing on Substack", text: "A frank commentary on life, the universe and everything.", kind: "Writing", href: "https://substack.com/@nabhyaraj" },
+  { when: "Oct 2026", title: "Writing on Substack", text: "A frank commentary on life, the universe and everything.", kind: "Writing", href: "https://nabhyaraj.substack.com" },
   { when: "Sept 2026", title: "Won a prize at the Multi-App AI Agent Hackathon", text: "A four-agent study system, built in one sitting.", kind: "Build", href: "/work/multi-agent-study-system/" },
   { when: "Sept 2026", title: "Started an independent research paper", text: "On why low-bit reasoning models misjudge how long to think.", kind: "Research", href: "/quantization-aware-reasoning-distillation/" },
   { when: "Aug 2026", title: "Built the ATLAS collision predictor", text: "A from-scratch network trained on real ATLAS Open Data, running live inside a 3D detector view.", kind: "Physics", href: "/work/atlas-collision-predictor/" },
@@ -292,8 +291,7 @@ export const paper = {
   measuringNote: "The models, the bit-widths, how the length a problem needs is defined, the metric and the distillation setup are still being written. There are no results on this page because there are none yet. When there are, they go here with the method that produced them, including the runs that did not work.",
   stands: [
     { when: "Sept 2026", title: "Started drafting", text: "Introduction first, so that the question had to be stated plainly before anything else was written.", kind: "Writing" },
-    { when: "Weekly", title: "One paper a week, with notes", text: "Structured reading notes, turned into summaries I can cite later by a small tool I built for it.", kind: "Reading" },
   ],
-  // Papers get added here as each weekly note is written.
+  // Papers get added here as each note is written.
   reading: [],
 };
