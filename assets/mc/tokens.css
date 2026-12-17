@@ -1,0 +1,68 @@
+/* Mission Control — generated from tokens.json */
+:root, [data-theme="paper"] {
+  --paper: #f6f3ec;
+  --paper-white: #ffffff;
+  --paper-deep: #ebe6da;
+  --rule: #d4cdbf;
+  --ink: #161514;
+  --ink-muted: #59544d;
+  --warm-gray: #857e73;
+  --nasa-red: #e03c31;
+  --nasa-red-deep: #c22e24;
+  --nasa-red-text: #b0281f;
+  --on-red: #ffffff;
+  --ink-cyan: #00a0dc;
+  --ink-magenta: #e4007c;
+  --ink-yellow: #ffd100;
+  --page-ink: var(--ink-cyan);
+  --night: #131212;
+  --on-night: #f6f3ec;
+  --on-night-muted: #aaa397;
+  --plate-offset: 4px 3px 0 0 #00a0dc;
+  --hero-floor: 0 22px 24px -18px rgba(22, 21, 20, 0.35);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 160px;
+  --radius-0: 0px;
+  --radius-sm: 2px;
+  --radius-dot: 999px;
+  --cell-fine: 5px;
+  --cell-hero: 6px;
+  --cell-ground: 14px;
+  --angle-ink: 15deg;
+  --angle-key: 45deg;
+  --angle-ground: 0deg;
+  --misregister: 3px;
+  --stroke-hair: 1px;
+  --stroke-bold: 2px;
+  --stroke-heavy: 6px;
+  --grid-columns: 12;
+  --grid-max: 1240px;
+  --measure: 62ch;
+  --font-serif: Cormorant, "Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.display-xl { font-family: var(--font-sans); font-size: 104px; line-height: 0.88; font-weight: 700; letter-spacing: -0.045em; }
+.display-l { font-family: var(--font-sans); font-size: 56px; line-height: 0.92; font-weight: 700; letter-spacing: -0.035em; }
+.display-m { font-family: var(--font-sans); font-size: 26px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+.eyebrow { font-family: var(--font-sans); font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.12em; }
+.ad-xl { font-family: var(--font-serif); font-size: 96px; line-height: 0.95; font-weight: 500; letter-spacing: -0.025em; }
+.ad-l { font-family: var(--font-serif); font-size: 56px; line-height: 1.0; font-weight: 500; letter-spacing: -0.02em; }
+.title { font-family: var(--font-serif); font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+.lede { font-family: var(--font-serif); font-size: 26px; line-height: 1.3; font-weight: 500; font-style: italic; }
+.body-l { font-family: var(--font-sans); font-size: 19px; line-height: 1.55; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 1.55; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 1.2; font-weight: 700; }
+.caption { font-family: var(--font-sans); font-size: 13px; line-height: 1.45; font-weight: 400; }
+.folio { font-family: var(--font-sans); font-size: 11px; line-height: 1.2; font-weight: 400; }
+@font-face { font-family: "Cormorant"; src: url("fonts/Cormorant-Variable.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("fonts/Cormorant-Variable-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }

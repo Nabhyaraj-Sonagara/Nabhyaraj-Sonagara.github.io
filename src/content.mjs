@@ -24,6 +24,19 @@ export const nav = [
   { label: "Contact", href: "/contact/" },
 ];
 
+// Hero photos for the Mission Control pages, printed in halftone at run time.
+// `ink` is the page ink the design system picks from the photo (MissionControl.Halftone.pickInk);
+// it is set before the script runs so the page never flashes the default cyan.
+// `alt` describes the photo for screen readers. `levels: false` turns off the auto levels for a flat
+// two-colour image (a logo), where they would turn its colour into white.
+export const heroes = {
+  home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },
+  ostium: { src: "/assets/heroes/ostium.webp", ink: "#00a0dc", levels: false, alt: "Ostium's logo: a doorway with an orange dot" },
+  "atlas-collision-predictor": { src: "/assets/heroes/atlas-collision-predictor.webp", ink: "#0300fd", alt: "Collision events plotted as a cloud of red dots above a cloud of blue dots" },
+  tinygpt: { src: "/assets/heroes/tinygpt.webp", ink: "#00a0dc", alt: "A small neural network: columns of black nodes joined by fine coloured lines" },
+  "multi-agent-study-system": { src: "/assets/heroes/multi-agent-study-system.webp", ink: "#00a0dc", alt: "A glossy black sphere" },
+};
+
 export const marquee = [
   "30M parameters", "NumPy only", "4-bit inference", "Raspberry π", "chain-of-thought length",
   "Agent referendum for the vibes", "ATLAS Open Data", "[insert cool ticker text]", "Python/C++", "experimental physics", "one article a week",

@@ -4,8 +4,9 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, nav, marquee, projects, fields, research, timeline, about, paper } from "./content.mjs";
+import { site, nav, marquee, projects, fields, research, timeline, about, paper, heroes } from "./content.mjs";
 import { visual } from "./visuals.mjs";
+import * as mc from "./mc.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Asset links carry a fingerprint of the file, so a deploy never meets a stale cached copy.
@@ -176,8 +177,8 @@ ${scripts.map((s) => `<script src="${asset(s)}" defer></script>`).join("\n")}
 const pages = {};
 const featured = projects.filter((p) => p.featured);
 
-pages["/"] = page({
-  path: "/", active: "/", title: `${site.name} — AI, physics, small models`,
+pages["/"] = mc.page({
+  path: "/", active: "/", title: `${site.name} — AI, physics, small models`, ink: heroes.home.ink, folio: "1.0",
   extraHead: '<meta name="google-site-verification" content="2duIK8_yHvdRAUk_NHS0ZqqPsxn8cjbFtzsDW7OteGU">\n',
   jsonld: `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "Person", name: site.name, url: site.url + "/", image: site.url + "/og.png",
@@ -187,36 +188,39 @@ pages["/"] = page({
     sameAs: Object.values(site.links),
   })}</script>\n`,
   body: `
-<section class="hero"><div class="wrap">
-  <div class="eyebrow">${nowTag("Open to internships in tech and physics")}</div>
-  ${heroTitle("I build small models and sharp tools.", "small")}
-  <p class="body-lg kn-reveal" style="--d:500ms">Hey, I'm Nabhyaraj. I like studying physics, AI and writing opinionated articles to express myself. I am proficient in Python and am mastering C++. I also use (and highly reccomend) Omarchy linux (Arch, by the way ;)</p>
-  <div class="row-actions kn-reveal" style="--d:650ms">${btn("See the work", "/work/", { arrow: true })}${btn("Get in touch", "/contact/", { variant: "ghost" })}</div>
-</div></section>
+${mc.hero({
+  top: ["Open to internships in tech and physics", site.city],
+  title: site.name,
+  photo: heroes.home,
+  line: "I build small models and sharp tools.",
+  copy: "Hey, I'm Nabhyaraj. I like studying physics, AI and writing opinionated articles to express myself. I am proficient in Python and am mastering C++. I also use (and highly reccomend) Omarchy linux (Arch, by the way ;)",
+  actions: mc.btn("See the work", "/work/", { variant: "primary", arrow: true }) + mc.btn("Get in touch", "/contact/"),
+})}
 
-<section class="section"><div class="wrap split">
-  <div class="rows">${interestsLink()}</div>
-  <div class="aside kn-reveal" style="--d:120ms">
-    <span class="label">Currently</span>
-    <p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
+<section class="mc-band" aria-label="Currently"><div class="mc-wrap">
+  ${mc.section("Currently", `<p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
     <p>Quantizing TinyGPT using the same methods to fit on a microcontroller</p>
-    <p>Opening small businesses to AI agents with Ostium.</p>
+    <p>Opening small businesses to AI agents with Ostium.</p>`, { one: true })}
+</div></section>
+
+<section class="mc-band" aria-labelledby="h-work"><div class="mc-wrap">
+  ${mc.opener("Magnum Opuses (Opi?)", mc.link(`All ${projects.length} projects`, "/work/"), "h-work")}
+  <div class="mc-cards">${featured.map((p) => mc.card(p, projects.indexOf(p) + 1)).join("")}</div>
+</div></section>
+
+<section class="mc-band" aria-labelledby="h-research"><div class="mc-wrap">
+  ${mc.opener("Research and writing", mc.link("More under Interests", "/interests/research/"), "h-research")}
+  ${mc.rows(research.rows)}
+</div></section>
+
+<section class="mc-band" aria-labelledby="h-connect"><div class="mc-wrap">
+  <div class="mc-opener"></div>
+  <div class="mc-contact">
+    <h2 class="display-l mc-misreg" id="h-connect">Let's connect.</h2>
+    <p class="body-l">I am looking for internships and research work in tech and physics. This address is a real one and I answer it.</p>
+    <div class="mc-actions">${mc.btn("Email me", `mailto:${site.email}`, { variant: "ink", arrow: true })}${mc.btn("Copy address", null, { attrs: `data-copy="${site.email}"` })}</div>
   </div>
-</div></section>
-
-<section class="section"><div class="wrap">
-  <div class="shead"><h2 class="display">Magnum Opuses (Opi?)</h2>${textLink(`All ${projects.length} projects`, "/work/", false)}</div>
-  <div class="cards">${featured.map((p, i) => card(p, i)).join("")}</div>
-</div></section>
-
-${marqueeBlock()}
-
-<section class="section" style="padding-top:var(--section)"><div class="wrap">
-  <div class="shead"><h2 class="display">Research and writing</h2>${textLink("More under Interests", "/interests/research/", false)}</div>
-  ${rows(research.rows)}
-</div></section>
-
-${contactLine()}`,
+</div></section>`,
 });
 
 pages["/work/"] = page({

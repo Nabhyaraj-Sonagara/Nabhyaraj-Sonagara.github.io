@@ -1,0 +1,74 @@
+/* This site's layout on top of Mission Control (tokens.css, bundle.css). Only tokens, no new colours. */
+
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img, canvas { max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+
+/* The type scale steps down on small screens; the desktop sizes are the tokens'. */
+.display-xl { font-size: clamp(48px, 9vw, 104px); }
+.display-l { font-size: clamp(36px, 5.2vw, 56px); }
+.ad-xl { font-size: clamp(46px, 8vw, 96px); }
+
+.mc-skip { position: absolute; left: var(--space-4); top: -100px; z-index: 10; }
+.mc-skip:focus { top: var(--space-4); }
+
+.mc-link { font: 700 14px/1.2 var(--font-sans); color: var(--nasa-red-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.mc-link:hover { text-decoration-thickness: 2px; }
+
+/* NavBar: on small screens the links wrap under the wordmark. */
+@media (max-width: 720px) {
+  .mc-nav { flex-wrap: wrap; padding: var(--space-4); gap: var(--space-3); }
+  .mc-nav__links { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+}
+
+/* HalftoneHero */
+.mc-hero__head { max-width: 14ch; margin-left: auto; margin-right: auto; }
+.mc-hero__actions { margin-top: var(--space-6); display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+.mc-hero img[data-hero] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.mc-hero--fallback img[data-hero] { width: 76%; height: 88%; opacity: 1; }
+@media (max-width: 720px) { .mc-hero { padding: var(--space-7) var(--space-4) var(--space-7); } .mc-hero__copy { font-size: 15px; } }
+
+/* Bands: one idea each, on paper. */
+.mc-band { padding: var(--space-9) 0; }
+.mc-band + .mc-band { padding-top: 0; }
+.mc-wrap > * + * { margin-top: var(--space-7); }
+@media (max-width: 720px) { .mc-wrap { padding: 0 var(--space-4); } .mc-band { padding: var(--space-8) 0; } }
+
+.mc-section__body p + p { margin-top: var(--space-3); }
+.mc-section__body--one { font-size: 16px; line-height: 1.55; }
+
+/* Opener: a display line over an ink hairline, with one link at the right. */
+.mc-opener { display: flex; justify-content: space-between; align-items: end; gap: var(--space-5); flex-wrap: wrap; padding-top: var(--space-4); border-top: var(--stroke-hair) solid var(--ink); }
+.mc-opener .display-l { max-width: 16ch; }
+
+/* Project cards: two across, one on phones. */
+.mc-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+@media (max-width: 720px) { .mc-cards { grid-template-columns: 1fr; gap: var(--space-5); } }
+.mc-card__meta { font-size: 15px; line-height: 1.5; }
+.mc-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.mc-card:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-offset: 3px; }
+
+/* Rows on the NASA grid: when (3 columns) | title and text (7) | kind (2). */
+.mc-rows { border-bottom: var(--stroke-hair) solid var(--ink); }
+.mc-row { display: grid; grid-template-columns: 3fr 7fr 2fr; gap: var(--space-5); padding: var(--space-5) 0; border-top: var(--stroke-hair) solid var(--rule); color: var(--ink); text-decoration: none; transition: background-color 120ms ease; }
+.mc-row:first-child { border-top-color: var(--ink); }
+.mc-row__main { display: grid; gap: var(--space-1); }
+.mc-row__title { font: 600 26px/1.1 var(--font-serif); letter-spacing: -0.01em; }
+.mc-row__text { color: var(--ink-muted); font-size: 15px; line-height: 1.5; max-width: var(--measure); }
+.mc-row__kind { justify-self: end; }
+a.mc-row:hover .mc-row__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-offset: 3px; }
+@media (max-width: 720px) { .mc-row { grid-template-columns: 1fr auto; } .mc-row__main { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Contact: a big line, one paragraph, the actions. */
+.mc-contact { display: grid; gap: var(--space-5); max-width: 40rem; }
+.mc-contact .body-l { color: var(--ink-muted); }
+.mc-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+/* Foot */
+.mc-foot { padding-top: var(--space-6); padding-bottom: var(--space-7); }
+.mc-foot__links { display: flex; gap: var(--space-5); flex-wrap: wrap; }
+.mc-folio { margin-top: var(--space-5); }
+
+.mc-toast { position: fixed; left: 50%; bottom: var(--space-6); transform: translateX(-50%); background: var(--ink); color: var(--paper); font: 700 14px/1.2 var(--font-sans); padding: var(--space-3) var(--space-5); border-radius: var(--radius-0); z-index: 20; }
