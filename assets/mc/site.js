@@ -76,11 +76,11 @@
     if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); }).observe(canvas);
   });
 
-  /* Project art: each project's photo, printed in the page ink. */
+  /* Project art: each project's photo, printed in the page ink (or its own, with data-ink). */
   [].forEach.call(doc.querySelectorAll("canvas[data-photo]"), function (canvas) {
     var src = canvas.getAttribute("data-photo");
     var img = new Image(), t = 0;
-    function draw() { MC.Halftone.render(canvas, src ? img : MC.Halftone.placeholder(600, 450), { cell: 5, misregister: 2, levels: canvas.getAttribute("data-levels") !== "off" }); }
+    function draw() { MC.Halftone.render(canvas, src ? img : MC.Halftone.placeholder(600, 450), { cell: 5, misregister: 2, ink: canvas.getAttribute("data-ink") || undefined, levels: canvas.getAttribute("data-levels") !== "off" }); }
     if (src) { img.onload = draw; img.src = src; } else draw();
     if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(t); t = setTimeout(draw, 120); }).observe(canvas);
   });

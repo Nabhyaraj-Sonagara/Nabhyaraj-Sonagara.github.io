@@ -40,6 +40,9 @@ export const heroes = {
   contact: { src: "/assets/heroes/telephone.webp", ink: "#834226", alt: "An old wooden telephone with a brass handset, a coiled cord and a crank" },
   // The sign has no colour of its own, so the 404 page takes the site's red.
   notFound: { src: "/assets/heroes/dead-end.webp", ink: "#e03c31", alt: "A diamond road sign that reads DEAD END" },
+  // The /legacy/ exhibition: each earlier design, shown by its home page and printed in its own accent (cardInk).
+  "legacy-original": { src: "/assets/heroes/legacy-original.webp", cardInk: "#d87050", alt: "The original design's home page: a serif headline, \"I build small models and sharp tools.\", beside a quantization instrument" },
+  "legacy-kinetic": { src: "/assets/heroes/legacy-kinetic.webp", cardInk: "#f85828", alt: "The Kinetic design's home page: a heavy black headline, \"I build small models and sharp tools.\", with \"small\" in orange" },
   research: { src: "/assets/heroes/duck.webp", ink: "#f5b70a", alt: "A yellow rubber duck in a black hat, heart-shaped sunglasses and a gold chain" },
   work: { src: "/assets/heroes/raspberry-pi.webp", ink: "#2b9687", alt: "A Raspberry Pi circuit board, printed in green and black halftone dots" },
   home: { src: "/assets/heroes/home.webp", ink: "#398cc6", alt: "A pastel drawing of the sun breaking through clouds over a green hill with a lone tree" },

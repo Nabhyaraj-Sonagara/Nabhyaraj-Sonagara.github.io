@@ -394,6 +394,20 @@ pages["/about/"] = mc.page({
 ${mcContact()}`,
 });
 
+// The exhibition of every earlier design, each frozen as it was under /legacy/.
+pages["/legacy/"] = mc.page({
+  path: "/legacy/", active: "", title: "Legacy", ink: heroes["legacy-kinetic"].cardInk,
+  description: "Earlier designs of Nabhyaraj Sonagara's site, kept as they were.",
+  body: `
+<section class="mc-title" aria-labelledby="legacy-title"><h1 class="mc-title__word" id="legacy-title">Legacy</h1></section>
+<section class="mc-band" aria-label="Earlier designs"><div class="mc-wrap">
+  ${mc.spread([
+    { title: "Original", summary: "18 Oct \u2013 1 Nov 2026", href: "/legacy/original/", photo: heroes["legacy-original"] },
+    { title: "Kinetic", summary: "1 Nov \u2013 18 Dec 2026", href: "/legacy/kinetic/", photo: heroes["legacy-kinetic"] },
+  ], "h2")}
+</div></section>`,
+});
+
 pages["/contact/"] = mc.page({
   path: "/contact/", active: "/contact/", title: "Contact", ink: heroes.contact.ink,
   description: "Get in touch with Nabhyaraj Sonagara about internships and research work in tech and physics.",

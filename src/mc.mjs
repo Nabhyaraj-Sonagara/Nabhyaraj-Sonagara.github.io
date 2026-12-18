@@ -84,12 +84,12 @@ export function opener(title, linkHtml = "", id = "") {
 // alternating sides and sizes so they read as a page, not a grid of cards.
 export function spread(list, headingLevel = "h3") {
   return `<div class="mc-spread">${list.map((p, i) => {
-    const photo = heroes[p.slug];
+    const photo = p.photo || heroes[p.slug]; /* an item can bring its own picture and link */
     const [w, h] = photo ? webpSize(photo.src) : [4, 3];
     // A wide picture gets more width, so it keeps about the same area as a square one.
     const wide = w / h > 1.5 ? ` max-width:${Math.round(400 * Math.sqrt(w / h))}px` : "";
-    return `<a class="mc-spread__item mc-spread__item--${i % 2 ? "right" : "left"}${wide ? " mc-spread__item--wide" : ""}" href="/work/${p.slug}/">
-  <span class="mc-spread__art" style="aspect-ratio:${w} / ${h};${wide}"><canvas data-photo="${photo ? photo.src : ""}"${photo && photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo ? photo.alt : p.title)}"></canvas></span>
+    return `<a class="mc-spread__item mc-spread__item--${i % 2 ? "right" : "left"}${wide ? " mc-spread__item--wide" : ""}" href="${p.href || `/work/${p.slug}/`}">
+  <span class="mc-spread__art" style="aspect-ratio:${w} / ${h};${wide}"><canvas data-photo="${photo ? photo.src : ""}"${photo && photo.cardInk ? ` data-ink="${photo.cardInk}"` : ""}${photo && photo.levels === false ? ' data-levels="off"' : ""} role="img" aria-label="${esc(photo ? photo.alt : p.title)}"></canvas></span>
   <span class="mc-spread__text">
     <${headingLevel} class="mc-spread__title">${esc(p.title)}</${headingLevel}>
     <span class="mc-spread__meta">${esc(p.summary)}</span>

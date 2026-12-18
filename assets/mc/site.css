@@ -71,6 +71,7 @@ h1, h2, h3, p { margin: 0; }
   .mc-spread { gap: var(--space-8); }
   .mc-spread__item { grid-template-columns: 1fr; gap: var(--space-4); }
   .mc-spread__item .mc-spread__art, .mc-spread__item .mc-spread__text { grid-column: 1; grid-row: auto; padding: 0; }
+  .mc-spread__item--wide.mc-spread__item--left .mc-spread__art, .mc-spread__item--wide.mc-spread__item--right .mc-spread__art { grid-column: 1; }
   .mc-spread__item .mc-spread__art { width: 72%; }
   .mc-spread__item--right .mc-spread__art { justify-self: end; }
   .mc-spread__title { font-size: 30px; }
@@ -197,3 +198,7 @@ a.mc-row:focus-visible { outline: var(--stroke-bold) solid var(--ink); outline-o
 
 /* Contact: the address set large, so it can be read and copied by hand. */
 .mc-address { font: 600 clamp(22px, 2.6vw, 34px)/1.2 var(--font-sans); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+
+/* A page whose hero is only a word: Cormorant at the size of the words behind the photo heroes. */
+.mc-title { background: var(--paper-white, #fff); padding: var(--space-8) var(--space-5) calc(var(--space-7) + 0.22em); text-align: center; font-size: clamp(110px, 24vw, 340px); }
+.mc-title__word { font: 600 clamp(110px, 24vw, 340px)/0.82 var(--font-serif); letter-spacing: -0.02em; margin: 0; }
