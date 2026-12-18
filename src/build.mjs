@@ -394,33 +394,27 @@ pages["/about/"] = mc.page({
 ${mcContact()}`,
 });
 
-pages["/contact/"] = page({
-  path: "/contact/", active: "/contact/", title: "Contact",
+pages["/contact/"] = mc.page({
+  path: "/contact/", active: "/contact/", title: "Contact", ink: heroes.contact.ink,
   description: "Get in touch with Nabhyaraj Sonagara about internships and research work in tech and physics.",
   body: `
-<section class="hero"><div class="wrap">
-  <div class="eyebrow">${nowTag("Open to internships in tech and physics")}</div>
-  ${heroTitle("Let's connect.", "connect")}
-</div></section>
-<section class="section" style="padding-top:0"><div class="wrap">
-  <div class="panel kn-reveal">
-    <div class="stack">
-      <p class="body-lg">I am looking for internships and research work in tech and physics. If you are hiring or reviewing applications, this address is a real one and I answer it. A résumé goes out the same day you ask.</p>
-      <div class="row-actions"><span class="addr">${site.email}</span>${btn("Copy address", null, { attrs: `data-copy="${site.email}"` })}</div>
-      <div class="row-actions">${btn("Write an email", `mailto:${site.email}`, { variant: "ghost", arrow: true })}</div>
-    </div>
-    <div class="links-col"><span class="label muted">Elsewhere</span>${textLink("GitHub", site.links.github)}${textLink("LinkedIn", site.links.linkedin)}${textLink("Substack", site.links.substack)}</div>
-  </div>
+${mc.hero({ photo: heroes.contact, cell: 4.5, behind: "Let's connect." })}
+
+<section class="mc-band" aria-label="Get in touch"><div class="mc-wrap mc-research">
+  <p class="mc-research__text">I am looking for internships and research work in tech and physics. If you are hiring or reviewing applications, this address is a real one and I answer it. A résumé goes out the same day you ask.</p>
+  <p class="mc-address">${esc(site.email)}</p>
+  <div class="mc-actions">${mc.btn("Write an email", `mailto:${site.email}`, { variant: "primary", arrow: true })}${mc.btn("Copy address", null, { attrs: `data-copy="${site.email}"` })}</div>
 </div></section>`,
 });
 
-const notFound = page({
-  path: "/404.html", active: "", title: "Not found",
+const notFound = mc.page({
+  path: "/404.html", active: "", title: "Not found", ink: heroes.notFound.ink,
   body: `
-<section class="hero"><div class="wrap">
-  ${heroTitle("Lost in the wires.", "wires")}
-  <p class="body-lg kn-reveal" style="--d:400ms">You appear to have loitered off your path.</p>
-  <div class="row-actions kn-reveal" style="--d:550ms">${btn("Go home", "/", { arrow: true })}${btn("See the work", "/work/", { variant: "ghost" })}</div>
+${mc.hero({ photo: heroes.notFound, cell: 4.5, behind: "Lost in the wires." })}
+
+<section class="mc-band" aria-label="Where to go"><div class="mc-wrap mc-research">
+  <p class="mc-research__text">You appear to have loitered off your path.</p>
+  <div class="mc-actions">${mc.btn("Go home", "/", { variant: "primary", arrow: true })}${mc.btn("See the work", "/work/")}</div>
 </div></section>`,
 });
 
