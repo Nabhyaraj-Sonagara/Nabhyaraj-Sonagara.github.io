@@ -4,7 +4,7 @@ import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { site, nav, marquee, projects as allProjects, fields, research, about, heroes } from "./content.mjs";
+import { site, nav, marquee, projects as allProjects, fields, research, heroes } from "./content.mjs";
 import { visual } from "./visuals.mjs";
 import * as mc from "./mc.mjs";
 
@@ -346,11 +346,31 @@ ${mc.hero({ photo: heroes.research, cell: 4.5, behind: "Scrawl" })}
 ${mcContact()}`,
 });
 
-// soul.md, shown as raw markdown: each line keeps its markup, with the markers in the page's ink.
-function soulLine(line) {
-  const m = line.match(/^(#{1,6} |> |- )(.*)$/);
+// soul.md, shown as raw markdown: every character stays as written. The markup (front matter, heading and list
+// markers, ** * [[ ]]) prints in the page's ink, bold and italic text is set bold and italic, and [[links]] are underlined.
+const soul = readFileSync(join(ROOT, "src", "soul.md"), "utf8").replace(/\n+$/, "").split("\n");
+function soulInline(text) {
+  let bold = false, italic = false, wiki = false;
+  return text.split(/(\*\*|\[\[|\]\]|\*)/).map((t) => {
+    if (!t) return "";
+    const mark = `<span class="mc-soul__mark">${esc(t)}</span>`;
+    if (t === "**") { bold = !bold; return bold ? `<strong>${mark}` : `${mark}</strong>`; }
+    if (t === "*") { italic = !italic; return italic ? `<em>${mark}` : `${mark}</em>`; }
+    if (t === "[[") { wiki = true; return `${mark}<span class="mc-soul__wiki">`; }
+    if (t === "]]") { wiki = false; return `</span>${mark}`; }
+    return esc(t);
+  }).join("") + (bold ? "</strong>" : "") + (italic ? "</em>" : "") + (wiki ? "</span>" : "");
+}
+const fmEnd = soul[0] === "---" ? soul.indexOf("---", 1) : -1;
+function soulLine(line, i) {
+  if (i <= fmEnd) { /* front matter: the fences and keys are markup, the values are text */
+    const m = line.match(/^([\w-]+:)(.*)$/);
+    const inner = line === "---" ? `<span class="mc-soul__mark">---</span>` : m ? `<span class="mc-soul__mark">${esc(m[1])}</span>${esc(m[2])}` : esc(line);
+    return `<li class="mc-soul__line mc-soul__line--fm"><span>${inner}</span></li>`;
+  }
+  const m = line.match(/^(#{1,6} |> |- |\d+\. )(.*)$/);
   const kind = !m ? "" : m[1].startsWith("#") ? " mc-soul__line--h" : m[1] === "> " ? " mc-soul__line--q" : " mc-soul__line--li";
-  return `<li class="mc-soul__line${kind}"><span>${m ? `<span class="mc-soul__mark">${esc(m[1])}</span>${esc(m[2])}` : esc(line)}</span></li>`;
+  return `<li class="mc-soul__line${kind}"><span>${m ? `<span class="mc-soul__mark">${esc(m[1])}</span>${soulInline(m[2])}` : soulInline(line)}</span></li>`;
 }
 const face = heroes.about;
 pages["/about/"] = mc.page({
@@ -367,7 +387,7 @@ pages["/about/"] = mc.page({
 <section class="mc-soul" aria-labelledby="soul-title"><div class="mc-wrap">
   <div class="mc-soul__file">
     <h1 class="mc-soul__name" id="soul-title">soul.md</h1>
-    <ol class="mc-soul__lines">${about.soul.replace(/\n+$/, "").split("\n").map(soulLine).join("")}</ol>
+    <ol class="mc-soul__lines">${soul.map(soulLine).join("")}</ol>
   </div>
 </div></section>
 

@@ -263,29 +263,7 @@ export const timeline = [
   { when: "Jul 2026", title: "Wrote my first Rust program", text: "A terminal dashboard for hardware, CPU, memory and sensors.", kind: "Build", href: "/work/computer-diagnostic-tool/" },
 ];
 
-// The About page is soul.md: raw markdown, shown as written. A draft, to be reviewed.
-export const about = {
-  soul: `# soul.md
-
-> How I work. Read this before working with me.
-
-## Work ethic
-
-- I learn by rebuilding. If something looks like magic, I write the smallest honest version of it and watch where it breaks.
-- No framework until I can do without one. TinyGPT is Python and NumPy, every part by hand, because that is how I understand it.
-- Finished means someone else can run it: one command to install, and notes on how it works.
-- I say what is not done. No results before there are results, and the runs that failed get written down too.
-- Constraints make the work interesting. A Raspberry Pi instead of a datacentre, a small budget instead of a big one.
-
-## Values
-
-- Physics asks the questions. AI is how I go after them.
-- Hard things should be accessible: experimental physics, models and tools, for people outside the lab too.
-- Local first. My tools run on my own machines and keep working without the cloud.
-- Design matters. How a thing looks when it reaches a person is part of whether it works.
-- Honest over impressive. A rough edge I can explain beats a claim I cannot back.
-`,
-};
+// The About page is soul.md, kept as its own file: src/soul.md. The build shows it as raw markdown.
 
 // The paper page was taken off the site (it stays in /legacy/kinetic/); this text is kept but not built.
 export const paper = {
