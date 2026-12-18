@@ -56,11 +56,6 @@ export const heroes = {
   iris: { poster: "#5a3fd6", grain: "light", src: "/assets/heroes/iris.webp", ink: "#00a0dc", alt: "Iris's logo: three rainbow arcs over a dot" },
 };
 
-export const marquee = [
-  "30M parameters", "NumPy only", "4-bit inference", "Raspberry π", "chain-of-thought length",
-  "Agent referendum for the vibes", "ATLAS Open Data", "[insert cool ticker text]", "Python/C++", "experimental physics",
-];
-
 const gh = (repo) => ({ label: "Code on GitHub", href: `https://github.com/Nabhyaraj-Sonagara/${repo}`, external: true });
 
 // Order here is the order on the Work page. `featured` puts a project on the home page.

@@ -118,7 +118,7 @@ function navBar(active) {
 
 function foot() {
   return `<footer class="mc-wrap mc-foot">
-  <div class="mc-foot__links">${link("GitHub", site.links.github)}${link("LinkedIn", site.links.linkedin)}${link("Substack", site.links.substack)}${link("Email", "mailto:" + site.email)}</div>
+  <div class="mc-foot__links">${link("GitHub", site.links.github)}${link("LinkedIn", site.links.linkedin)}${link("Substack", site.links.substack)}${link("Email", "mailto:" + site.email)}${link("Legacy", "/legacy/")}</div>
   <div class="mc-folio"><span>Built with love, by Nabhyaraj and Claude · Ahmedabad · Last updated ${site.updated}</span></div>
 </footer>
 <div class="mc-toast" id="toast" role="status" hidden></div>`;
