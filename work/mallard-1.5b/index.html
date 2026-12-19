@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="paper" style="--page-ink:#e8508f">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mallard-1.5B — Nabhyaraj Sonagara</title>
+<meta name="description" content="A rubber-duck debugging tutor. It is a 1.5-billion-parameter model, fine-tuned from Qwen2.5-Coder-1.5B-Instruct to point at the bug with exactly one question, without handing over the fix.">
+<meta name="author" content="Nabhyaraj Sonagara">
+<link rel="canonical" href="https://nabhyaraj-sonagara.github.io/work/mallard-1.5b/">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nabhyaraj Sonagara">
+<meta property="og:title" content="Mallard-1.5B — Nabhyaraj Sonagara">
+<meta property="og:description" content="A rubber-duck debugging tutor. It is a 1.5-billion-parameter model, fine-tuned from Qwen2.5-Coder-1.5B-Instruct to point at the bug with exactly one question, without handing over the fix.">
+<meta property="og:url" content="https://nabhyaraj-sonagara.github.io/work/mallard-1.5b/">
+<meta property="og:image" content="https://nabhyaraj-sonagara.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mallard-1.5B — Nabhyaraj Sonagara">
+<meta name="twitter:description" content="A rubber-duck debugging tutor. It is a 1.5-billion-parameter model, fine-tuned from Qwen2.5-Coder-1.5B-Instruct to point at the bug with exactly one question, without handing over the fix.">
+<meta name="twitter:image" content="https://nabhyaraj-sonagara.github.io/og.png">
+<link rel="icon" href="/assets/favicon.svg?v=79ecb52607" type="image/svg+xml">
+<link rel="preload" href="/assets/mc/fonts/Cormorant-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/mc/tokens.css?v=a7427d888b">
+<link rel="stylesheet" href="/assets/mc/bundle.css?v=a0cbd2acde">
+<link rel="stylesheet" href="/assets/mc/site.css?v=fca212835a">
+</head>
+<body class="mc-page">
+<a class="mc-btn mc-btn--ink mc-skip" href="#main">Skip to content</a>
+<nav class="mc-nav" aria-label="Main">
+  <a class="mc-nav__mark" href="/"><span class="mc-dot" aria-hidden="true"></span>Nabhyaraj</a>
+  <ul class="mc-nav__links"><li><a href="/work/" aria-current="page">Work</a></li><li><a href="/interests/">Interests</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+</nav>
+<main id="main">
+
+<section class="mc-poster" style="--poster:#e8508f" aria-labelledby="hero-title">
+  <canvas class="mc-poster__print" data-poster="/assets/heroes/mallard-1.5b.webp" data-shade="#7f3352" data-fx="drift" role="img" aria-label="A small neural network: columns of black nodes joined by fine coloured lines"></canvas>
+  <h1 class="mc-poster__head" id="hero-title">Mallard-1.5B</h1>
+  <p class="mc-poster__line">A rubber-duck debugging tutor. It is a 1.5-billion-parameter model, fine-tuned from Qwen2.5-Coder-1.5B-Instruct to point at the bug with exactly one question, without handing over the fix.</p>
+  <dl class="mc-poster__facts"><div><dt>Base</dt><dd>Qwen2.5-Coder-1.5B</dd></div><div><dt>Method</dt><dd>LoRA, 2 epochs</dd></div><div><dt>Points at bug</dt><dd>87.9%</dd></div><div><dt>Leaks fix</dt><dd>1.0%</dd></div><div><dt>Status</dt><dd>Shipped</dd></div></dl>
+</section>
+
+<section class="mc-band" aria-label="The write-up"><div class="mc-wrap">
+  <div class="mc-actions"><a class="mc-btn mc-btn--primary" href="https://huggingface.co/Nabhyaraj/Mallard-1.5B" target="_blank" rel="noreferrer" >Mallard-1.5B on Hugging Face<span aria-hidden="true">→</span></a></div>
+  <div class="mc-notes"><p>A rubber duck works because it never answers. You explain the code, and the bug turns up on the way. A coding model asked for help tends to write the fix instead: the base model gives it away in almost a third of its second replies.</p><p>A LoRA fine-tune of Qwen2.5-Coder-1.5B-Instruct, trained for 2 epochs on two Kaggle T4 GPUs. The data is 2,380 rows: 2,180 teacher-made debugging dialogues, kept from 2,880, plus 200 short chats with no code. It ships as an 8-bit GGUF file.</p><p>On 420 held-out buggy-code prompts, it points at the bug in 87.9% of first replies, against 43.8% for the base model. After the student answers, it leaks the fix in 1.0% of replies, against 31.2%, and asks exactly one question 98.6% of the time. Its weakest bug type is a wrong return value.</p></div>
+</div></section>
+
+<section class="mc-band" aria-labelledby="h-connect"><div class="mc-wrap">
+  <div class="mc-contact">
+    <h2 class="display-l mc-misreg" id="h-connect">Let's connect.</h2>
+    <p class="body-l">I am looking for internships and research work in tech and physics. This address is a real one and I answer it.</p>
+    <div class="mc-actions"><a class="mc-btn mc-btn--ink" href="mailto:snabhyaraj@gmail.com" >Email me<span aria-hidden="true">→</span></a><button type="button" class="mc-btn" data-copy="snabhyaraj@gmail.com">Copy address</button></div>
+  </div>
+</div></section>
+</main>
+<footer class="mc-wrap mc-foot">
+  <div class="mc-foot__links"><a class="mc-link" href="https://github.com/Nabhyaraj-Sonagara" target="_blank" rel="noreferrer">GitHub<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://www.linkedin.com/in/nabhyaraj-sonagara-9624b4419/" target="_blank" rel="noreferrer">LinkedIn<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="https://nabhyaraj.substack.com" target="_blank" rel="noreferrer">Substack<span aria-hidden="true"> ↗</span></a><a class="mc-link" href="mailto:snabhyaraj@gmail.com">Email</a><a class="mc-link" href="/legacy/">Legacy</a></div>
+  <div class="mc-folio"><span>Built with love, by Nabhyaraj and Claude · Ahmedabad · Last updated December 2026</span></div>
+</footer>
+<div class="mc-toast" id="toast" role="status" hidden></div>
+<script src="/assets/mc/bundle.js?v=ea3b07a1e9" defer></script>
+<script src="/assets/mc/site.js?v=238706b686" defer></script>
+</body>
+</html>

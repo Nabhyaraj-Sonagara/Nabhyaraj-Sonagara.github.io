@@ -63,7 +63,7 @@ ${mc.coverHero({ title: site.name, photo: heroes.home, line: "I build small mode
 <section class="mc-band" aria-label="What I am doing now"><div class="mc-wrap">
   <div class="mc-now">
     <p>Writing a paper on why low-bit models misjudge how long to think, and using a new quantization method to prevent it.</p>
-    <p>Quantizing TinyGPT using the same methods to fit on a microcontroller</p>
+    <p>Quantizing Mallard-1.5B using the same methods to fit on a microcontroller</p>
     <p>Opening small businesses to AI agents with Ostium.</p>
   </div>
 </div></section>
@@ -308,6 +308,15 @@ writeFileSync(join(ROOT, "research", "index.html"), `<!doctype html>
 <link rel="canonical" href="${site.url}/interests/research/"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=/interests/research/"></head>
 <body><p>Research now lives under <a href="/interests/research/">Interests</a>.</p></body></html>
+`);
+
+// TinyGPT was replaced by Mallard-1.5B; its old address goes to the new poster.
+mkdirSync(join(ROOT, "work", "tinygpt"), { recursive: true });
+writeFileSync(join(ROOT, "work", "tinygpt", "index.html"), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mallard-1.5B</title>
+<link rel="canonical" href="${site.url}/work/mallard-1.5b/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/work/mallard-1.5b/"></head>
+<body><p>This project is now <a href="/work/mallard-1.5b/">Mallard-1.5B</a>.</p></body></html>
 `);
 
 // The Timeline page was taken off the site; its old address goes to Home.
